@@ -1,0 +1,222 @@
+/* components/account-actions/account-actions.css */
+
+.account-actions-section {
+    background: linear-gradient(135deg, rgba(94, 179, 214, 0.05), rgba(30, 211, 159, 0.05));
+}
+
+.section-description {
+    color: var(--color-text-light);
+    margin-bottom: var(--spacing-lg);
+    font-size: 0.95rem;
+}
+
+.account-actions-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: var(--spacing-md);
+}
+
+.action-item {
+    background: white;
+    border-radius: 12px;
+    padding: var(--spacing-md);
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-md);
+    border: 2px solid #e9ecef;
+    transition: all 0.3s;
+    position: relative;
+    overflow: hidden;
+}
+
+.action-item::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 4px;
+    height: 100%;
+    transition: width 0.3s;
+}
+
+.action-item:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+}
+
+.action-item:hover::before {
+    width: 100%;
+    opacity: 0.05;
+}
+
+.action-item--primary::before {
+    background: var(--color-primary);
+}
+
+.action-item--success::before {
+    background: #28a745;
+}
+
+.action-item--warning::before {
+    background: #ffc107;
+}
+
+.action-item--info::before {
+    background: #17a2b8;
+}
+
+.action-item__icon {
+    width: 50px;
+    height: 50px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    flex-shrink: 0;
+    transition: all 0.3s;
+}
+
+.action-item--primary .action-item__icon {
+    background: linear-gradient(135deg, rgba(30, 211, 159, 0.15), rgba(94, 179, 214, 0.15));
+}
+
+.action-item--success .action-item__icon {
+    background: rgba(40, 167, 69, 0.15);
+}
+
+.action-item--warning .action-item__icon {
+    background: rgba(255, 193, 7, 0.15);
+}
+
+.action-item--info .action-item__icon {
+    background: rgba(23, 162, 184, 0.15);
+}
+
+.action-item:hover .action-item__icon {
+    transform: scale(1.1) rotate(5deg);
+}
+
+.action-item__content {
+    flex: 1;
+    min-width: 0;
+}
+
+.action-item__title {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--color-text-dark);
+    margin: 0 0 5px 0;
+}
+
+.action-item__description {
+    font-size: 0.85rem;
+    color: var(--color-text-light);
+    margin: 0;
+    line-height: 1.4;
+}
+
+.action-item__btn {
+    padding: 8px 16px;
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: all 0.3s;
+    white-space: nowrap;
+}
+
+.action-item--primary .action-item__btn {
+    background: var(--color-primary);
+    color: white;
+}
+
+.action-item--primary .action-item__btn:hover {
+    background: #19b282;
+    transform: scale(1.05);
+}
+
+.action-item--success .action-item__btn {
+    background: #28a745;
+    color: white;
+}
+
+.action-item--success .action-item__btn:hover {
+    background: #218838;
+    transform: scale(1.05);
+}
+
+.action-item--warning .action-item__btn {
+    background: #ffc107;
+    color: #212529;
+}
+
+.action-item--warning .action-item__btn:hover {
+    background: #e0a800;
+    transform: scale(1.05);
+}
+
+.action-item--info .action-item__btn {
+    background: #17a2b8;
+    color: white;
+}
+
+.action-item--info .action-item__btn:hover {
+    background: #138496;
+    transform: scale(1.05);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .account-actions-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .action-item {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .action-item__btn {
+        width: 100%;
+    }
+}
+
+
+/* Toast Notifications */
+.account-toast {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    padding: 15px 20px;
+    background: white;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    font-weight: 600;
+    z-index: 10000;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: all 0.3s;
+    max-width: 350px;
+}
+
+.account-toast.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.account-toast--success {
+    border-left: 4px solid #28a745;
+    color: #28a745;
+}
+
+.account-toast--error {
+    border-left: 4px solid #dc3545;
+    color: #dc3545;
+}
+
+.account-toast--info {
+    border-left: 4px solid #17a2b8;
+    color: #17a2b8;
+}

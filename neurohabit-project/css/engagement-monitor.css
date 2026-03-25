@@ -1,0 +1,502 @@
+/* css/engagement-monitor.css - Engagement Monitoring UI Styles */
+
+/* Re-engagement Notification Styles */
+.reengagement-notification {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    max-width: 400px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    z-index: 1000;
+    animation: slideInRight 0.5s ease-out;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.reengagement-notification.gentle {
+    background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+}
+
+.reengagement-notification.motivational {
+    background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+}
+
+.reengagement-notification.supportive {
+    background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+    color: #333;
+}
+
+.reengagement-notification.proactive {
+    background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 100%);
+    color: #333;
+}
+
+@keyframes slideInRight {
+    from {
+        transform: translateX(100%);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+.reengagement-notification .notification-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+}
+
+.reengagement-notification .notification-title {
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin: 0;
+}
+
+.reengagement-notification .close-btn {
+    background: none;
+    border: none;
+    color: inherit;
+    font-size: 1.2rem;
+    cursor: pointer;
+    opacity: 0.7;
+    transition: opacity 0.2s ease;
+    padding: 4px;
+    border-radius: 4px;
+}
+
+.reengagement-notification .close-btn:hover {
+    opacity: 1;
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.reengagement-notification .notification-message {
+    margin-bottom: 16px;
+    line-height: 1.5;
+    font-size: 0.95rem;
+}
+
+.reengagement-notification .notification-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.reengagement-notification .action-item {
+    background: rgba(255, 255, 255, 0.15);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 8px;
+    padding: 12px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    backdrop-filter: blur(10px);
+}
+
+.reengagement-notification .action-item:hover {
+    background: rgba(255, 255, 255, 0.25);
+    transform: translateY(-1px);
+}
+
+.reengagement-notification .action-title {
+    font-weight: 600;
+    margin-bottom: 4px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.reengagement-notification .action-description {
+    font-size: 0.85rem;
+    opacity: 0.9;
+    line-height: 1.4;
+}
+
+.reengagement-notification .xp-reward {
+    background: rgba(255, 255, 255, 0.2);
+    padding: 2px 8px;
+    border-radius: 12px;
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+
+/* Engagement Status Indicator */
+.engagement-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.engagement-status.active {
+    background: linear-gradient(135deg, #4ade80, #22c55e);
+    color: white;
+}
+
+.engagement-status.declining {
+    background: linear-gradient(135deg, #fbbf24, #f59e0b);
+    color: white;
+}
+
+.engagement-status.inactive {
+    background: linear-gradient(135deg, #ef4444, #dc2626);
+    color: white;
+}
+
+.engagement-status.stable {
+    background: linear-gradient(135deg, #6b7280, #4b5563);
+    color: white;
+}
+
+.engagement-status .status-icon {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: currentColor;
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0%, 100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.5;
+    }
+}
+
+/* Engagement Chart */
+.engagement-chart {
+    background: white;
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    margin-bottom: 20px;
+}
+
+.engagement-chart .chart-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+}
+
+.engagement-chart .chart-title {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: #1f2937;
+    margin: 0;
+}
+
+.engagement-chart .chart-period {
+    font-size: 0.85rem;
+    color: #6b7280;
+}
+
+.engagement-chart .chart-container {
+    height: 120px;
+    display: flex;
+    align-items: end;
+    gap: 4px;
+    padding: 10px 0;
+}
+
+.engagement-chart .chart-bar {
+    flex: 1;
+    background: linear-gradient(to top, #e5e7eb, #9ca3af);
+    border-radius: 2px 2px 0 0;
+    min-height: 4px;
+    transition: all 0.3s ease;
+    position: relative;
+}
+
+.engagement-chart .chart-bar.active {
+    background: linear-gradient(to top, #3b82f6, #1d4ed8);
+}
+
+.engagement-chart .chart-bar.high {
+    background: linear-gradient(to top, #10b981, #059669);
+}
+
+.engagement-chart .chart-bar.medium {
+    background: linear-gradient(to top, #f59e0b, #d97706);
+}
+
+.engagement-chart .chart-bar.low {
+    background: linear-gradient(to top, #ef4444, #dc2626);
+}
+
+.engagement-chart .chart-bar:hover {
+    transform: scaleY(1.1);
+    filter: brightness(1.1);
+}
+
+.engagement-chart .chart-bar::after {
+    content: attr(data-value);
+    position: absolute;
+    bottom: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #1f2937;
+    color: white;
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-size: 0.75rem;
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease;
+    margin-bottom: 4px;
+}
+
+.engagement-chart .chart-bar:hover::after {
+    opacity: 1;
+}
+
+/* Engagement Summary Card */
+.engagement-summary {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 20px;
+}
+
+.engagement-summary .summary-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+}
+
+.engagement-summary .summary-title {
+    font-size: 1.2rem;
+    font-weight: 600;
+    margin: 0;
+}
+
+.engagement-summary .summary-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    gap: 16px;
+}
+
+.engagement-summary .stat-item {
+    text-align: center;
+}
+
+.engagement-summary .stat-value {
+    font-size: 1.8rem;
+    font-weight: 700;
+    margin-bottom: 4px;
+    display: block;
+}
+
+.engagement-summary .stat-label {
+    font-size: 0.85rem;
+    opacity: 0.9;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* Notification List */
+.notification-list {
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.notification-list .list-header {
+    background: #f8fafc;
+    padding: 16px 20px;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.notification-list .list-title {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: #1f2937;
+    margin: 0;
+}
+
+.notification-list .notification-item {
+    padding: 16px 20px;
+    border-bottom: 1px solid #f1f5f9;
+    transition: background-color 0.2s ease;
+}
+
+.notification-list .notification-item:hover {
+    background: #f8fafc;
+}
+
+.notification-list .notification-item:last-child {
+    border-bottom: none;
+}
+
+.notification-list .notification-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+}
+
+.notification-list .notification-type {
+    font-size: 0.75rem;
+    padding: 2px 8px;
+    border-radius: 12px;
+    text-transform: uppercase;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+}
+
+.notification-list .notification-type.gentle {
+    background: #dbeafe;
+    color: #1d4ed8;
+}
+
+.notification-list .notification-type.motivational {
+    background: #fef3c7;
+    color: #d97706;
+}
+
+.notification-list .notification-type.supportive {
+    background: #d1fae5;
+    color: #059669;
+}
+
+.notification-list .notification-type.proactive {
+    background: #fce7f3;
+    color: #be185d;
+}
+
+.notification-list .notification-time {
+    font-size: 0.85rem;
+    color: #6b7280;
+}
+
+.notification-list .notification-content {
+    color: #374151;
+    line-height: 1.5;
+}
+
+/* Mobile Responsiveness */
+@media (max-width: 768px) {
+    .reengagement-notification {
+        top: 10px;
+        right: 10px;
+        left: 10px;
+        max-width: none;
+    }
+    
+    .engagement-summary .summary-stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .engagement-chart .chart-container {
+        height: 80px;
+    }
+    
+    .notification-list .notification-meta {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 4px;
+    }
+}
+
+/* Dark Mode Support */
+@media (prefers-color-scheme: dark) {
+    .engagement-chart {
+        background: #1f2937;
+        color: white;
+    }
+    
+    .engagement-chart .chart-title {
+        color: white;
+    }
+    
+    .engagement-chart .chart-period {
+        color: #9ca3af;
+    }
+    
+    .notification-list {
+        background: #1f2937;
+        color: white;
+    }
+    
+    .notification-list .list-header {
+        background: #374151;
+        border-bottom-color: #4b5563;
+    }
+    
+    .notification-list .list-title {
+        color: white;
+    }
+    
+    .notification-list .notification-item {
+        border-bottom-color: #374151;
+    }
+    
+    .notification-list .notification-item:hover {
+        background: #374151;
+    }
+    
+    .notification-list .notification-content {
+        color: #d1d5db;
+    }
+}
+
+/* Animation for engagement status changes */
+.engagement-status-change {
+    animation: statusChange 0.5s ease-in-out;
+}
+
+@keyframes statusChange {
+    0% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.1);
+    }
+    100% {
+        transform: scale(1);
+    }
+}
+
+/* Tooltip styles */
+.engagement-tooltip {
+    position: absolute;
+    background: #1f2937;
+    color: white;
+    padding: 8px 12px;
+    border-radius: 6px;
+    font-size: 0.85rem;
+    white-space: nowrap;
+    z-index: 1001;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease;
+}
+
+.engagement-tooltip.show {
+    opacity: 1;
+}
+
+.engagement-tooltip::after {
+    content: '';
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    border: 4px solid transparent;
+    border-top-color: #1f2937;
+}

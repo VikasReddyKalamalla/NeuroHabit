@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Habit Persistence Test</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .test-section {
+            background: white;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        button {
+            background: #1ed39f;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 5px;
+        }
+        button:hover {
+            background: #17b88a;
+        }
+        .debug-output {
+            background: #f8f9fa;
+            border: 1px solid #dee2e6;
+            border-radius: 4px;
+            padding: 15px;
+            margin: 10px 0;
+            font-family: monospace;
+            white-space: pre-wrap;
+            max-height: 300px;
+            overflow-y: auto;
+        }
+        .habit-list {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 4px;
+            margin: 10px 0;
+        }
+        .habit-item {
+            background: white;
+            padding: 10px;
+            margin: 5px 0;
+            border-radius: 4px;
+            border-left: 4px solid #1ed39f;
+        }
+    </style>
+</head>
+<body>
+    <h1>🧪 Habit Persistence Test</h1>
+    
+    <div class="test-section">
+        <h2>Quick Actions</h2>
+        <button onclick="createTestHabit()">Create Test Habit</button>
+        <button onclick="loadAndDisplayHabits()">Load Habits</button>
+        <button onclick="debugStorage()">Debug Storage</button>
+        <button onclick="debugPersistentStorage()">Debug Persistent Storage</button>
+        <button onclick="clearAllData()">Clear All Data</button>
+        <button onclick="window.location.reload()">Reload Page</button>
+    </div>
+
+    <div class="test-section">
+        <h2>Current Habits</h2>
+        <div id="habitsList" class="habit-list">
+            <em>No habits loaded yet. Click "Load Habits" to see current habits.</em>
+        </div>
+    </div>
+
+    <div class="test-section">
+        <h2>Debug Output</h2>
+        <div id="debugOutput" class="debug-output">
+            Debug information will appear here...
+        </div>
+    </div>
+
+    <div class="test-section">
+        <h2>System Status</h2>
+        <div id="systemStatus" class="debug-output">
+            Checking system status...
+        </div>
+    </div>
+
+    <!-- Load the necessary scripts -->
+    <script src="js/persistent-storage.js"></script>
+    <script src="js/user-session.js"></script>
+    <script src="js/habit-manager.js"></script>
+    <script src="js/debug-habits.js"></script>
+
+    <script>
+        let debugOutput = document.getElementById('debugOutput');
+        let systemStatus = document.getElementById('systemStatus');
+        let habitsList = document.getElementById('habitsList');
+
+        function log(message) {
+            console.log(message);
+            debugOutput.textContent += new Date().toLocaleTimeString() + ': ' + message + '\n';
+            debugOutput.scrollTop = debugOutput.scrollHeight;
+        }
+
+        function updateSystemStatus() {
+            let status = '';
+            status += 'Persistent Storage: ' + (window.persistentStorage ? '✓' : '✗') + '\n';
+            status += 'User Session: ' + (window.userSession ? '✓' : '✗') + '\n';
+            status += 'Current User: ' + (window.userSession?.currentUser?.email || window.persistentStorage?.getCurrentUser()?.email || 'None') + '\n';
+            status += 'Habit Manager: ' + (window.habitManager ? '✓' : '✗') + '\n';
+            status += 'Habits Count (HM): ' + (window.habitManager?.habits?.length || 0) + '\n';
+            status += 'Habits Count (PS): ' + (window.persistentStorage?.getHabits()?.length || 0) + '\n';
+            
+            // Check localStorage
+            const keys = Object.keys(localStorage).filter(k => k.includes('neurohabit'));
+            status += 'LocalStorage Keys: ' + keys.length + '\n';
+            keys.forEach(key => {
+                const value = localStorage.getItem(key);
+                if (key.includes('habits')) {
+                    try {
+                        const parsed = JSON.parse(value);
+                        status += '  ' + key + ': ' + (Array.isArray(parsed) ? parsed.length + ' habits' : 'Invalid') + '\n';
+                    } catch {
+                        status += '  ' + key + ': Invalid JSON\n';
+                    }
+                } else {
+                    status += '  ' + key + ': ' + (value ? value.substring(0, 50) + '...' : 'Empty') + '\n';
+                }
+            });
+            
+            systemStatus.textContent = status;
+        }
+
+        function createTestHabit() {
+            log('Creating test habit...');
+            
+            const testHabit = {
+                title: 'Test Habit ' + Date.now(),
+                category: 'health',
+                description: 'Test habit for debugging persistence',
+                difficulty: 'easy',
+                frequencyCount: 1,
+                frequencyPeriod: 'daily',
+                startDate: new Date().toISOString().split('T')[0]
+            };
+
+            if (window.habitManager) {
+                const savedHabit = window.habitManager.addHabit(testHabit);
+                log('Habit created: ' + savedHabit.title + ' (ID: ' + savedHabit.id + ')');
+                
+                setTimeout(() => {
+                    loadAndDisplayHabits();
+                    updateSystemStatus();
+                }, 500);
+            } else {
+                log('ERROR: Habit Manager not available');
+            }
+        }
+
+        function loadAndDisplayHabits() {
+            log('Loading habits...');
+            
+            let habits = [];
+            if (window.habitManager) {
+                habits = window.habitManager.getHabits();
+                log('Loaded ' + habits.length + ' habits from HabitManager');
+            } else {
+                // Fallback loading
+                if (window.userSession?.currentUser) {
+                    habits = window.userSession.getUserData('neurohabit_habits') || [];
+                    log('Loaded ' + habits.length + ' habits from UserSession');
+                } else {
+                    habits = JSON.parse(localStorage.getItem('neurohabit_habits') || '[]');
+                    log('Loaded ' + habits.length + ' habits from localStorage');
+                }
+            }
+
+            // Display habits
+            if (habits.length === 0) {
+                habitsList.innerHTML = '<em>No habits found.</em>';
+            } else {
+                habitsList.innerHTML = habits.map(habit => 
+                    `<div class="habit-item">
+                        <strong>${habit.title}</strong><br>
+                        Category: ${habit.category} | Difficulty: ${habit.difficulty}<br>
+                        ID: ${habit.id} | Created: ${habit.createdAt}
+                    </div>`
+                ).join('');
+            }
+
+            updateSystemStatus();
+        }
+
+        function debugStorage() {
+            log('=== STORAGE DEBUG ===');
+            
+            // Check all localStorage keys
+            const allKeys = Object.keys(localStorage);
+            log('Total localStorage keys: ' + allKeys.length);
+            
+            const neuroKeys = allKeys.filter(k => k.includes('neurohabit'));
+            log('NeuroHabit keys: ' + neuroKeys.length);
+            
+            neuroKeys.forEach(key => {
+                const value = localStorage.getItem(key);
+                log('Key: ' + key);
+                if (key.includes('habits')) {
+                    try {
+                        const parsed = JSON.parse(value);
+                        log('  Value: ' + (Array.isArray(parsed) ? parsed.length + ' habits' : 'Not an array'));
+                        if (Array.isArray(parsed)) {
+                            parsed.forEach((habit, index) => {
+                                log('    Habit ' + (index + 1) + ': ' + habit.title + ' (ID: ' + habit.id + ')');
+                            });
+                        }
+                    } catch (error) {
+                        log('  Value: Invalid JSON - ' + error.message);
+                    }
+                } else {
+                    log('  Value: ' + (value ? value.substring(0, 100) + '...' : 'Empty'));
+                }
+            });
+            
+            log('=== END STORAGE DEBUG ===');
+            updateSystemStatus();
+        }
+
+        function debugPersistentStorage() {
+            log('=== PERSISTENT STORAGE DEBUG ===');
+            if (window.persistentStorage) {
+                window.persistentStorage.debugStorage();
+                log('Current user: ' + (window.persistentStorage.getCurrentUser()?.email || 'None'));
+                log('Habits from PersistentStorage: ' + window.persistentStorage.getHabits().length);
+            } else {
+                log('PersistentStorage not available');
+            }
+            log('=== END PERSISTENT STORAGE DEBUG ===');
+            updateSystemStatus();
+        }
+
+        function clearAllData() {
+            if (confirm('Clear all NeuroHabit data? This cannot be undone.')) {
+                log('Clearing all data...');
+                
+                // Clear from HabitManager
+                if (window.habitManager) {
+                    window.habitManager.habits = [];
+                    window.habitManager.saveHabits();
+                }
+                
+                // Clear from localStorage
+                Object.keys(localStorage).forEach(key => {
+                    if (key.includes('neurohabit')) {
+                        localStorage.removeItem(key);
+                        log('Removed: ' + key);
+                    }
+                });
+                
+                log('All data cleared');
+                loadAndDisplayHabits();
+                updateSystemStatus();
+            }
+        }
+
+        // Initialize when page loads
+        document.addEventListener('DOMContentLoaded', () => {
+            log('Test page loaded');
+            
+            // Wait for systems to initialize
+            setTimeout(() => {
+                log('Checking system initialization...');
+                updateSystemStatus();
+                
+                // Auto-load habits if any exist
+                loadAndDisplayHabits();
+            }, 1000);
+        });
+
+        // Listen for habit manager ready
+        document.addEventListener('habitManagerReady', (event) => {
+            log('Habit Manager ready event received');
+            updateSystemStatus();
+            loadAndDisplayHabits();
+        });
+
+        // Update status every 5 seconds
+        setInterval(updateSystemStatus, 5000);
+    </script>
+</body>
+</html>

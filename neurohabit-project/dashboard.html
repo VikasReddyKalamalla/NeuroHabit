@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NeuroHabit - Dashboard</title>
+
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="css/layout-fixes.css">
+    <link rel="stylesheet" href="components/header-nav/header-nav.css">
+    <link rel="stylesheet" href="components/stat-card/stat-card.css">
+    <link rel="stylesheet" href="components/empty-state/empty-state.css">
+    <link rel="stylesheet" href="components/habit-modal/habit-modal.css">
+    <link rel="stylesheet" href="components/habit-card/habit-card.css">
+    <link rel="stylesheet" href="components/habit-list/habit-list.css">
+    <link rel="stylesheet" href="css/navigation-transitions.css">
+    
+    <!-- Initialize theme immediately -->
+    <script src="js/theme-init.js"></script>
+</head>
+
+<body>
+
+    <header class="header-nav">
+        <div class="header-nav__content container">
+            <div class="header-nav__logo-group">
+                <div class="header-nav__logo-icon"></div>
+                <span class="header-nav__app-name">NeuroHabit</span>
+            </div>
+
+            <nav class="header-nav__links">
+                <a href="dashboard.html" class="header-nav__link header-nav__link--active" data-page="dashboard">
+                    <span class="header-nav__link-icon">🏠</span> Dashboard
+                </a>
+                <a href="aicoach.html" class="header-nav__link" data-page="aicoach">
+                    <span class="header-nav__link-icon">🤖</span> AI Coach
+                </a>
+                <a href="quest-mode.html" class="header-nav__link" data-page="quest-mode">
+                    <span class="header-nav__link-icon">⚔️</span> Quest Mode
+                </a>
+                <a href="analytics.html" class="header-nav__link" data-page="analytics">
+                    <span class="header-nav__link-icon">📊</span> Analytics
+                </a>
+                <a href="neurotribe.html" class="header-nav__link" data-page="neurotribe">
+                    <span class="header-nav__link-icon">🌟</span> NeuroTribe
+                </a>
+                <a href="settings.html" class="header-nav__link" data-page="settings">
+                    <span class="header-nav__link-icon">⚙️</span> Settings
+                </a>
+            </nav>
+
+            <div class="header-nav__user-info">
+                <span class="header-nav__username">User Novice • 25 XP</span>
+                <a href="index.html" class="header-nav__logout">🚪</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <div class="page-header">
+            <h1 class="page-header__title">Welcome, User!</h1>
+            <p class="page-header__subtitle">Track your habits and build a better you</p>
+        </div>
+
+        <div class="stat-cards-grid">
+            <div class="stat-card">
+                <div class="stat-card__header">
+                    <span class="stat-card__title">Total Habits</span>
+                </div>
+                <div class="stat-card__value stat-card__value--teal" data-stat="total-habits">0</div>
+                <div class="stat-card__footer">active</div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-card__header">
+                    <span class="stat-card__title">Completion Rate</span>
+                </div>
+                <div class="stat-card__value stat-card__value--purple" data-stat="completion-rate">0%</div>
+                <div class="stat-card__footer">this week</div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-card__header">
+                    <span class="stat-card__title">Current Streak</span>
+                </div>
+                <div class="stat-card__value stat-card__value--orange" data-stat="streak">0</div>
+                <div class="stat-card__footer">days</div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-card__header">
+                    <span class="stat-card__title">This Week</span>
+                </div>
+                <div class="stat-card__value stat-card__value--blue" data-stat="week-completions">0</div>
+                <div class="stat-card__footer">completions</div>
+            </div>
+        </div>
+
+        <section class="habits-section">
+            <div class="habits-section__header">
+                <h2>Your Habits</h2>
+                <div class="habits-section__actions">
+                    <button class="btn-primary" data-action="add-habit">+ Add Habit</button>
+                </div>
+            </div>
+
+            <div class="card-section empty-state empty-state--large">
+                <div class="empty-state__icon">📝</div>
+                <h3 class="empty-state__title">No habits yet</h3>
+                <p class="empty-state__subtitle">Start building your first habit!</p>
+            </div>
+        </section>
+
+        <div class="action-card-grid">
+            <a href="aicoach.html" class="action-card card-section">
+                <h3 class="action-card__title">AI Coach</h3>
+                <p class="action-card__description">Get personalized habit suggestions and motivation</p>
+                <button class="btn-primary btn-primary--purple">Go to AI Coach</button>
+            </a>
+
+            <a href="analytics.html" class="action-card card-section">
+                <h3 class="action-card__title">Analytics</h3>
+                <p class="action-card__description">View your progress and insights</p>
+                <button class="btn-primary btn-primary--analytics">View Analytics</button>
+            </a>
+
+            <a href="settings.html" class="action-card card-section">
+                <h3 class="action-card__title">Settings</h3>
+                <p class="action-card__description">Manage your account and preferences</p>
+                <button class="btn-primary btn-primary--gray">Open Settings</button>
+            </a>
+        </div>
+    </main>
+
+    <script src="js/persistent-storage.js"></script>
+    <script src="js/user-initialization.js"></script>
+    <script src="js/user-session.js"></script>
+    <script src="js/habit-manager.js"></script>
+    <script src="js/page-init.js"></script>
+    <script src="js/debug-habits.js"></script>
+    <script src="js/session-sync-manager.js"></script>
+    <script src="js/navigation-manager.js"></script>
+    <script src="js/main.js"></script>
+    <script src="components/header-nav/header-nav.js"></script>
+    <script src="components/habit-modal/habit-modal.js"></script>
+    <script src="components/habit-list/habit-list.js"></script>
+    <script src="components/theme-switcher/theme-switcher.js"></script>
+</body>
+
+</html>

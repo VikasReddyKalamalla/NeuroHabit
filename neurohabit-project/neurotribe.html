@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NeuroHabit - NeuroTribe</title>
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="components/header-nav/header-nav.css">
+    <link rel="stylesheet" href="components/stat-card/stat-card.css">
+    <link rel="stylesheet" href="components/empty-state/empty-state.css">
+    <link rel="stylesheet" href="css/neurotribe.css">
+    <link rel="stylesheet" href="css/tribe-themes.css">
+    <link rel="stylesheet" href="css/tribe-badge-components.css">
+    <link rel="stylesheet" href="css/leaderboard-system.css">
+    <link rel="stylesheet" href="css/community-feed.css">
+    <link rel="stylesheet" href="css/reflection-composer.css">
+    <link rel="stylesheet" href="css/mission-display.css">
+    <link rel="stylesheet" href="css/xp-system.css">
+    <link rel="stylesheet" href="css/badge-system.css">
+    <link rel="stylesheet" href="css/engagement-monitor.css">
+    <link rel="stylesheet" href="css/proactive-suggestions.css">
+    <link rel="stylesheet" href="css/neurotribe-mobile.css">
+    <link rel="stylesheet" href="css/navigation-transitions.css">
+    <link rel="stylesheet" href="css/layout-fixes.css">
+    
+    <!-- Initialize theme immediately -->
+    <script src="js/theme-init.js"></script>
+</head>
+<body>
+
+    <header class="header-nav">
+        <div class="header-nav__content container">
+            <div class="header-nav__logo-group">
+                <div class="header-nav__logo-icon"></div>
+                <span class="header-nav__app-name">NeuroHabit</span>
+            </div>
+            
+            <nav class="header-nav__links">
+                <a href="dashboard.html" class="header-nav__link" data-page="dashboard">
+                    <span class="header-nav__link-icon">🏠</span> Dashboard
+                </a>
+                <a href="aicoach.html" class="header-nav__link" data-page="aicoach">
+                    <span class="header-nav__link-icon">🤖</span> AI Coach
+                </a>
+                <a href="quest-mode.html" class="header-nav__link" data-page="quest-mode">
+                    <span class="header-nav__link-icon">⚔️</span> Quest Mode
+                </a>
+                <a href="analytics.html" class="header-nav__link" data-page="analytics">
+                    <span class="header-nav__link-icon">📊</span> Analytics
+                </a>
+                <a href="neurotribe.html" class="header-nav__link header-nav__link--active" data-page="neurotribe">
+                    <span class="header-nav__link-icon">🌟</span> NeuroTribe
+                </a>
+                <a href="settings.html" class="header-nav__link" data-page="settings">
+                    <span class="header-nav__link-icon">⚙️</span> Settings
+                </a>
+            </nav>
+
+            <div class="header-nav__user-info">
+                <span class="header-nav__username">User Novice • 25 XP</span>
+                <a href="index.html" class="header-nav__logout">🚪</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="neurotribe-container" role="main" aria-label="NeuroTribe Community">
+        <!-- Tribe Header Section -->
+        <section class="tribe-header" role="banner" aria-label="Current tribe information">
+            <div class="container">
+                <div class="tribe-header__content">
+                    <div class="tribe-header__info">
+                        <div class="tribe-badge-container" data-tribe-badge="header" role="img" aria-label="Current tribe badge">
+                            <!-- Tribe badge will be dynamically rendered here -->
+                        </div>
+                        <div class="tribe-stats" role="group" aria-label="Tribe statistics">
+                            <div class="tribe-stat tribe-themed" role="group" aria-label="Members: 127">
+                                <span class="tribe-stat__value" data-stat="member-count" aria-hidden="true">127</span>
+                                <span class="tribe-stat__label">Members</span>
+                            </div>
+                            <div class="tribe-stat tribe-themed" role="group" aria-label="Your Rank: 15">
+                                <span class="tribe-stat__value" data-stat="user-rank" aria-hidden="true">15</span>
+                                <span class="tribe-stat__label">Your Rank</span>
+                            </div>
+                            <div class="tribe-stat tribe-themed" role="group" aria-label="Tribe XP: 850">
+                                <span class="tribe-stat__value" data-stat="tribe-xp" aria-hidden="true">850</span>
+                                <span class="tribe-stat__label">Tribe XP</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="tribe-header__actions">
+                        <button class="btn-secondary" id="switchTribeBtn" aria-label="Switch to a different tribe">Switch Tribe</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="container">
+            <div class="neurotribe-layout">
+                <!-- Main Content Area -->
+                <div class="neurotribe-main" role="main" aria-label="NeuroTribe community content">
+                    <!-- Community Feed Section -->
+                    <section class="community-feed card-section" role="region" aria-labelledby="feed-heading">
+                        <div class="section-header">
+                            <h2 class="section-title" id="feed-heading">
+                                <span class="section-icon" aria-hidden="true">📢</span>
+                                Community Feed
+                            </h2>
+                            <div class="feed-controls" role="group" aria-label="Feed controls">
+                                <button class="btn-icon" id="refreshFeedBtn" aria-label="Refresh community feed">
+                                    <span aria-hidden="true">🔄</span>
+                                </button>
+                                <button class="btn-primary btn-primary--small" id="shareReflectionBtn" aria-label="Share a new reflection with your tribe">
+                                    Share Reflection
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div class="feed-container" id="communityFeed" role="feed" aria-label="Community activity feed" aria-busy="false">
+                            <!-- Feed items will be dynamically loaded here -->
+                            <div class="empty-state" role="status" aria-live="polite">
+                                <div class="empty-state__icon" aria-hidden="true">🌱</div>
+                                <h3 class="empty-state__title">Welcome to your tribe!</h3>
+                                <p class="empty-state__subtitle">Share your first reflection to connect with your community</p>
+                                <button class="btn-primary" id="firstReflectionBtn" aria-label="Share your first reflection to connect with your tribe">Share Your First Reflection</button>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Mission Center Section -->
+                    <section class="mission-center card-section" role="region" aria-labelledby="missions-heading">
+                        <div class="section-header">
+                            <h2 class="section-title" id="missions-heading">
+                                <span class="section-icon" aria-hidden="true">🎯</span>
+                                Collaborative Missions
+                            </h2>
+                        </div>
+                        
+                        <div class="missions-container" id="missionsContainer" role="group" aria-label="Available collaborative missions" aria-busy="false">
+                            <!-- Mission cards will be dynamically loaded here -->
+                            <div class="empty-state" role="status" aria-live="polite">
+                                <div class="empty-state__icon" aria-hidden="true">🚀</div>
+                                <h3 class="empty-state__title">No active missions</h3>
+                                <p class="empty-state__subtitle">New missions will appear here based on your tribe's activity</p>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+
+                <!-- Sidebar -->
+                <aside class="neurotribe-sidebar" role="complementary" aria-label="Community statistics and leaderboard">
+                    <!-- Tribe Leaderboard -->
+                    <section class="leaderboard card-section" role="region" aria-labelledby="leaderboard-heading">
+                        <div class="section-header">
+                            <h3 class="section-title" id="leaderboard-heading">
+                                <span class="section-icon" aria-hidden="true">🏆</span>
+                                Tribe Leaderboard
+                            </h3>
+                        </div>
+                        
+                        <div class="leaderboard-container" id="leaderboardContainer" role="list" aria-label="Tribe member rankings" aria-busy="true">
+                            <!-- Leaderboard items will be dynamically loaded here -->
+                            <div class="empty-state empty-state--small" role="status" aria-live="polite">
+                                <div class="empty-state__icon" aria-hidden="true">📊</div>
+                                <p class="empty-state__subtitle">Leaderboard loading...</p>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Quick Stats -->
+                    <section class="quick-stats card-section" role="region" aria-labelledby="stats-heading">
+                        <div class="section-header">
+                            <h3 class="section-title" id="stats-heading">
+                                <span class="section-icon" aria-hidden="true">⚡</span>
+                                Your Impact
+                            </h3>
+                        </div>
+                        
+                        <div class="stats-grid" role="group" aria-label="Your community impact statistics">
+                            <div class="stat-item" role="group" aria-label="Encouragements Given: 0">
+                                <span class="stat-item__value stat-item__value--teal" data-stat="encouragements-given" aria-hidden="true">0</span>
+                                <span class="stat-item__label">Encouragements Given</span>
+                            </div>
+                            <div class="stat-item" role="group" aria-label="Reflections Shared: 0">
+                                <span class="stat-item__value stat-item__value--purple" data-stat="reflections-shared" aria-hidden="true">0</span>
+                                <span class="stat-item__label">Reflections Shared</span>
+                            </div>
+                            <div class="stat-item" role="group" aria-label="Missions Completed: 0">
+                                <span class="stat-item__value stat-item__value--orange" data-stat="missions-completed" aria-hidden="true">0</span>
+                                <span class="stat-item__label">Missions Completed</span>
+                            </div>
+                            <div class="stat-item" role="group" aria-label="Tribe XP: 0">
+                                <span class="stat-item__value stat-item__value--blue" data-stat="tribe-xp" aria-hidden="true">0</span>
+                                <span class="stat-item__label">Tribe XP</span>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Tribe Members Preview -->
+                    <section class="tribe-members card-section" role="region" aria-labelledby="members-heading">
+                        <div class="section-header">
+                            <h3 class="section-title" id="members-heading">
+                                <span class="section-icon" aria-hidden="true">👥</span>
+                                Active Members
+                            </h3>
+                        </div>
+                        
+                        <div class="members-preview" id="membersPreview" role="group" aria-label="Active tribe members" aria-busy="true">
+                            <!-- Member avatars will be dynamically loaded here -->
+                            <div class="empty-state empty-state--small" role="status" aria-live="polite">
+                                <div class="empty-state__icon" aria-hidden="true">👋</div>
+                                <p class="empty-state__subtitle">Loading tribe members...</p>
+                            </div>
+                        </div>
+                    </section>
+                </aside>
+            </div>
+        </div>
+    </main>
+
+    <script src="js/user-session.js"></script>
+    <script src="js/session-sync-manager.js"></script>
+    <script src="js/navigation-manager.js"></script>
+    <script src="js/user-initialization.js"></script>
+    <script src="components/theme-switcher/theme-switcher.js"></script>
+    <script src="js/neurotribe-data-models.js"></script>
+    <script src="js/tribe-management.js"></script>
+    <script src="js/ai-curator.js"></script>
+    <script src="js/content-moderation.js"></script>
+    <script src="js/ai-curator-integration.js"></script>
+    <script src="js/mission-management.js"></script>
+    <script src="js/mission-generator.js"></script>
+    <script src="js/mission-lifecycle.js"></script>
+    <script src="js/mission-display.js"></script>
+    <script src="js/community-feed.js"></script>
+    <script src="js/reflection-composer.js"></script>
+    <script src="js/xp-system.js"></script>
+    <script src="js/xp-display.js"></script>
+    <script src="js/badge-system.js"></script>
+    <script src="js/badge-display.js"></script>
+    <script src="js/tribe-badge-system.js"></script>
+    <script src="js/leaderboard-system.js"></script>
+    <script src="js/gamification-integration.js"></script>
+    <script src="js/engagement-monitor.js"></script>
+    <script src="js/engagement-ui.js"></script>
+    <script src="js/proactive-suggestions.js"></script>
+    <script src="js/suggestions-ui.js"></script>
+    <script src="js/neurotribe-mobile.js"></script>
+    <script src="js/neurotribe-accessibility.js"></script>
+    <script src="js/neurotribe-performance.js"></script>
+    <script src="js/sw-registration.js"></script>
+    <script src="js/neurotribe-final-tests.js"></script>
+    <script src="js/neurotribe-init.js"></script>
+</body>
+</html>

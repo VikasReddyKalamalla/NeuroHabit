@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NeuroHabit - Quest Mode</title>
+
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="components/header-nav/header-nav.css">
+    <link rel="stylesheet" href="components/theme-switcher/theme-switcher.css">
+    <link rel="stylesheet" href="css/quest-mode.css">
+    <link rel="stylesheet" href="css/quest-performance.css">
+    <link rel="stylesheet" href="css/navigation-transitions.css">
+    <link rel="stylesheet" href="css/layout-fixes.css">
+    
+    <!-- Initialize theme immediately -->
+    <script src="js/theme-init.js"></script>
+</head>
+
+<body>
+
+    <header class="header-nav">
+        <div class="header-nav__content container">
+            <div class="header-nav__logo-group">
+                <div class="header-nav__logo-icon"></div>
+                <span class="header-nav__app-name">NeuroHabit</span>
+            </div>
+
+            <nav class="header-nav__links">
+                <a href="dashboard.html" class="header-nav__link" data-page="dashboard">
+                    <span class="header-nav__link-icon">🏠</span> Dashboard
+                </a>
+                <a href="aicoach.html" class="header-nav__link" data-page="aicoach">
+                    <span class="header-nav__link-icon">🤖</span> AI Coach
+                </a>
+                <a href="quest-mode.html" class="header-nav__link header-nav__link--active" data-page="quest-mode">
+                    <span class="header-nav__link-icon">⚔️</span> Quest Mode
+                </a>
+                <a href="analytics.html" class="header-nav__link" data-page="analytics">
+                    <span class="header-nav__link-icon">📊</span> Analytics
+                </a>
+                <a href="neurotribe.html" class="header-nav__link" data-page="neurotribe">
+                    <span class="header-nav__link-icon">🌟</span> NeuroTribe
+                </a>
+                <a href="settings.html" class="header-nav__link" data-page="settings">
+                    <span class="header-nav__link-icon">⚙️</span> Settings
+                </a>
+            </nav>
+
+            <div class="header-nav__user-info">
+                <span class="header-nav__username">User Novice • 25 XP</span>
+                <a href="index.html" class="header-nav__logout">🚪</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="quest-container">
+        <!-- Quest Header -->
+        <section class="quest-header">
+            <div class="container">
+                <div class="quest-header__content">
+                    <div class="quest-header__info">
+                        <h1 class="quest-header__title">Quest Mode</h1>
+                        <p class="quest-header__subtitle">Transform your habits into epic adventures</p>
+                    </div>
+                    <div class="quest-header__stats">
+                        <div class="quest-stat">
+                            <span class="quest-stat__value" data-stat="total-xp">25</span>
+                            <span class="quest-stat__label">Total XP</span>
+                        </div>
+                        <div class="quest-stat">
+                            <span class="quest-stat__value" data-stat="level">Novice</span>
+                            <span class="quest-stat__label">Level</span>
+                        </div>
+                        <div class="quest-stat">
+                            <span class="quest-stat__value" data-stat="active-quests">0</span>
+                            <span class="quest-stat__label">Active Quests</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="container">
+            <!-- Quest Zones Section -->
+            <section class="quest-zones-section">
+                <h2 class="section-title">Quest Zones</h2>
+                <div class="quest-zones-grid" id="questZonesGrid">
+                    <!-- Quest zones will be dynamically populated -->
+                </div>
+            </section>
+
+            <!-- Active Quests Section -->
+            <section class="active-quests-section">
+                <div class="section-header">
+                    <h2 class="section-title">Your Active Quests</h2>
+                    <button class="btn-primary" data-action="create-quest">Create New Quest</button>
+                </div>
+
+                <!-- Empty State (shown when no quests) -->
+                <div class="quest-empty-state">
+                    <div class="quest-empty-state__icon">🗡️</div>
+                    <h3 class="quest-empty-state__title">No Active Quests</h3>
+                    <p class="quest-empty-state__subtitle">
+                        Transform your habits into epic adventures! Create your first quest to begin your journey.
+                    </p>
+                    <button class="btn-primary quest-empty-state__btn" data-action="create-quest">
+                        Start Your First Quest
+                    </button>
+                </div>
+
+                <!-- Quest Cards Grid (will be populated dynamically) -->
+                <div class="quest-cards-grid" style="display: none;">
+                    <!-- Quest cards will be inserted here by JavaScript -->
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <script src="js/user-session.js"></script>
+    <script src="js/session-sync-manager.js"></script>
+    <script src="js/navigation-manager.js"></script>
+    <script src="js/quest-data-models.js"></script>
+    <script src="js/quest-engine.js"></script>
+    <script src="js/ai-storyteller.js"></script>
+    <script src="js/reward-system.js"></script>
+    <script src="js/quest-zones.js"></script>
+    <script src="js/quest-cards.js"></script>
+    <script src="js/quest-animations.js"></script>
+    
+    <!-- Performance and UX Scripts -->
+    <script src="js/quest-performance.js"></script>
+    <script src="js/quest-accessibility.js"></script>
+    <script src="js/quest-mobile.js"></script>
+    
+    <!-- Quest Mode Initialization -->
+    <script src="js/quest-mode-init.js"></script>
+    
+    <!-- Test Scripts -->
+    <script src="js/quest-engine-test.js"></script>
+    <script src="js/ai-storyteller-test.js"></script>
+    <script src="js/reward-system-test.js"></script>
+    <script src="js/quest-integration-test.js"></script>
+    <script src="js/quest-test-runner.js"></script>
+    
+    <script src="components/header-nav/header-nav.js"></script>
+    <script src="components/theme-switcher/theme-switcher.js"></script>
+</body>
+
+</html>

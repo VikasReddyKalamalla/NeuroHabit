@@ -1,0 +1,465 @@
+/* css/tribe-themes.css - Tribe-specific color themes and visual identity */
+
+/* Base tribe theme variables */
+:root {
+    /* Focus Tribe - Deep blues and teals */
+    --tribe-focus-primary: #2563eb;
+    --tribe-focus-secondary: #0891b2;
+    --tribe-focus-gradient: linear-gradient(135deg, #2563eb 0%, #0891b2 100%);
+    --tribe-focus-gradient-light: linear-gradient(135deg, rgba(37, 99, 235, 0.1) 0%, rgba(8, 145, 178, 0.1) 100%);
+    --tribe-focus-shadow: rgba(37, 99, 235, 0.3);
+    --tribe-focus-text: #1e40af;
+    --tribe-focus-bg: rgba(37, 99, 235, 0.05);
+    
+    /* Discipline Tribe - Strong purples and magentas */
+    --tribe-discipline-primary: #7c3aed;
+    --tribe-discipline-secondary: #c026d3;
+    --tribe-discipline-gradient: linear-gradient(135deg, #7c3aed 0%, #c026d3 100%);
+    --tribe-discipline-gradient-light: linear-gradient(135deg, rgba(124, 58, 237, 0.1) 0%, rgba(192, 38, 211, 0.1) 100%);
+    --tribe-discipline-shadow: rgba(124, 58, 237, 0.3);
+    --tribe-discipline-text: #6d28d9;
+    --tribe-discipline-bg: rgba(124, 58, 237, 0.05);
+    
+    /* Mindset Tribe - Warm oranges and yellows */
+    --tribe-mindset-primary: #ea580c;
+    --tribe-mindset-secondary: #eab308;
+    --tribe-mindset-gradient: linear-gradient(135deg, #ea580c 0%, #eab308 100%);
+    --tribe-mindset-gradient-light: linear-gradient(135deg, rgba(234, 88, 12, 0.1) 0%, rgba(234, 179, 8, 0.1) 100%);
+    --tribe-mindset-shadow: rgba(234, 88, 12, 0.3);
+    --tribe-mindset-text: #dc2626;
+    --tribe-mindset-bg: rgba(234, 88, 12, 0.05);
+    
+    /* Energy Tribe - Vibrant greens and limes */
+    --tribe-energy-primary: #16a34a;
+    --tribe-energy-secondary: #65a30d;
+    --tribe-energy-gradient: linear-gradient(135deg, #16a34a 0%, #65a30d 100%);
+    --tribe-energy-gradient-light: linear-gradient(135deg, rgba(22, 163, 74, 0.1) 0%, rgba(101, 163, 13, 0.1) 100%);
+    --tribe-energy-shadow: rgba(22, 163, 74, 0.3);
+    --tribe-energy-text: #15803d;
+    --tribe-energy-bg: rgba(22, 163, 74, 0.05);
+    
+    /* Growth Tribe - Rich indigos and violets */
+    --tribe-growth-primary: #4338ca;
+    --tribe-growth-secondary: #7c2d12;
+    --tribe-growth-gradient: linear-gradient(135deg, #4338ca 0%, #7c2d12 100%);
+    --tribe-growth-gradient-light: linear-gradient(135deg, rgba(67, 56, 202, 0.1) 0%, rgba(124, 45, 18, 0.1) 100%);
+    --tribe-growth-shadow: rgba(67, 56, 202, 0.3);
+    --tribe-growth-text: #3730a3;
+    --tribe-growth-bg: rgba(67, 56, 202, 0.05);
+    
+    /* Balance Tribe - Soft pinks and roses */
+    --tribe-balance-primary: #ec4899;
+    --tribe-balance-secondary: #f43f5e;
+    --tribe-balance-gradient: linear-gradient(135deg, #ec4899 0%, #f43f5e 100%);
+    --tribe-balance-gradient-light: linear-gradient(135deg, rgba(236, 72, 153, 0.1) 0%, rgba(244, 63, 94, 0.1) 100%);
+    --tribe-balance-shadow: rgba(236, 72, 153, 0.3);
+    --tribe-balance-text: #db2777;
+    --tribe-balance-bg: rgba(236, 72, 153, 0.05);
+}
+
+/* Dynamic tribe theming classes */
+.tribe-theme-focus {
+    --tribe-primary: var(--tribe-focus-primary);
+    --tribe-secondary: var(--tribe-focus-secondary);
+    --tribe-gradient: var(--tribe-focus-gradient);
+    --tribe-gradient-light: var(--tribe-focus-gradient-light);
+    --tribe-shadow: var(--tribe-focus-shadow);
+    --tribe-text: var(--tribe-focus-text);
+    --tribe-bg: var(--tribe-focus-bg);
+}
+
+.tribe-theme-discipline {
+    --tribe-primary: var(--tribe-discipline-primary);
+    --tribe-secondary: var(--tribe-discipline-secondary);
+    --tribe-gradient: var(--tribe-discipline-gradient);
+    --tribe-gradient-light: var(--tribe-discipline-gradient-light);
+    --tribe-shadow: var(--tribe-discipline-shadow);
+    --tribe-text: var(--tribe-discipline-text);
+    --tribe-bg: var(--tribe-discipline-bg);
+}
+
+.tribe-theme-mindset {
+    --tribe-primary: var(--tribe-mindset-primary);
+    --tribe-secondary: var(--tribe-mindset-secondary);
+    --tribe-gradient: var(--tribe-mindset-gradient);
+    --tribe-gradient-light: var(--tribe-mindset-gradient-light);
+    --tribe-shadow: var(--tribe-mindset-shadow);
+    --tribe-text: var(--tribe-mindset-text);
+    --tribe-bg: var(--tribe-mindset-bg);
+}
+
+.tribe-theme-energy {
+    --tribe-primary: var(--tribe-energy-primary);
+    --tribe-secondary: var(--tribe-energy-secondary);
+    --tribe-gradient: var(--tribe-energy-gradient);
+    --tribe-gradient-light: var(--tribe-energy-gradient-light);
+    --tribe-shadow: var(--tribe-energy-shadow);
+    --tribe-text: var(--tribe-energy-text);
+    --tribe-bg: var(--tribe-energy-bg);
+}
+
+.tribe-theme-growth {
+    --tribe-primary: var(--tribe-growth-primary);
+    --tribe-secondary: var(--tribe-growth-secondary);
+    --tribe-gradient: var(--tribe-growth-gradient);
+    --tribe-gradient-light: var(--tribe-growth-gradient-light);
+    --tribe-shadow: var(--tribe-growth-shadow);
+    --tribe-text: var(--tribe-growth-text);
+    --tribe-bg: var(--tribe-growth-bg);
+}
+
+.tribe-theme-balance {
+    --tribe-primary: var(--tribe-balance-primary);
+    --tribe-secondary: var(--tribe-balance-secondary);
+    --tribe-gradient: var(--tribe-balance-gradient);
+    --tribe-gradient-light: var(--tribe-balance-gradient-light);
+    --tribe-shadow: var(--tribe-balance-shadow);
+    --tribe-text: var(--tribe-balance-text);
+    --tribe-bg: var(--tribe-balance-bg);
+}
+
+/* Tribe Header with dynamic theming */
+.tribe-header {
+    background: var(--tribe-gradient);
+    color: white;
+    padding: var(--spacing-lg) 0;
+    margin-bottom: var(--spacing-lg);
+    position: relative;
+    overflow: hidden;
+}
+
+.tribe-header::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: radial-gradient(circle at 30% 20%, rgba(255, 255, 255, 0.1) 0%, transparent 50%);
+    pointer-events: none;
+}
+
+/* Tribe Badge with animations */
+.tribe-badge {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-lg);
+    position: relative;
+}
+
+.tribe-badge__icon {
+    width: 80px;
+    height: 80px;
+    background: rgba(255, 255, 255, 0.15);
+    border: 3px solid rgba(255, 255, 255, 0.2);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2.5rem;
+    backdrop-filter: blur(10px);
+    position: relative;
+    transition: all 0.3s ease;
+    animation: pulse-glow 3s ease-in-out infinite;
+}
+
+.tribe-badge__icon::before {
+    content: '';
+    position: absolute;
+    top: -5px;
+    left: -5px;
+    right: -5px;
+    bottom: -5px;
+    border-radius: 50%;
+    background: var(--tribe-gradient);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    z-index: -1;
+}
+
+.tribe-badge:hover .tribe-badge__icon::before {
+    opacity: 0.3;
+}
+
+@keyframes pulse-glow {
+    0%, 100% {
+        box-shadow: 0 0 20px rgba(255, 255, 255, 0.2);
+        transform: scale(1);
+    }
+    50% {
+        box-shadow: 0 0 30px rgba(255, 255, 255, 0.4);
+        transform: scale(1.05);
+    }
+}
+
+/* Tribe-themed components */
+.tribe-themed {
+    border-left: 4px solid var(--tribe-primary);
+    background: var(--tribe-bg);
+}
+
+.tribe-themed .card-header {
+    background: var(--tribe-gradient-light);
+    border-bottom: 1px solid var(--tribe-primary);
+}
+
+.tribe-themed .btn-primary {
+    background: var(--tribe-gradient);
+    border: none;
+    box-shadow: 0 4px 12px var(--tribe-shadow);
+}
+
+.tribe-themed .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px var(--tribe-shadow);
+}
+
+/* Feed items with tribe theming */
+.feed-item.tribe-themed {
+    border-left: 3px solid var(--tribe-primary);
+    position: relative;
+}
+
+.feed-item.tribe-themed::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 3px;
+    height: 100%;
+    background: var(--tribe-gradient);
+    transition: width 0.3s ease;
+}
+
+.feed-item.tribe-themed:hover::before {
+    width: 6px;
+}
+
+.feed-item__author.tribe-themed {
+    color: var(--tribe-text);
+    font-weight: 600;
+}
+
+/* Mission cards with tribe theming */
+.mission-card.tribe-themed {
+    background: var(--tribe-gradient-light);
+    border: 2px solid transparent;
+    background-clip: padding-box;
+    position: relative;
+}
+
+.mission-card.tribe-themed::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: var(--tribe-gradient);
+    border-radius: inherit;
+    padding: 2px;
+    mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    mask-composite: exclude;
+    z-index: -1;
+}
+
+.mission-card__title.tribe-themed {
+    color: var(--tribe-text);
+}
+
+.mission-card__progress.tribe-themed .progress-bar {
+    background: var(--tribe-gradient);
+}
+
+/* XP and badge elements */
+.xp-display.tribe-themed {
+    background: var(--tribe-gradient);
+    color: white;
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-weight: 600;
+    box-shadow: 0 2px 8px var(--tribe-shadow);
+    animation: xp-shine 2s ease-in-out infinite;
+}
+
+@keyframes xp-shine {
+    0%, 100% { box-shadow: 0 2px 8px var(--tribe-shadow); }
+    50% { box-shadow: 0 4px 16px var(--tribe-shadow); }
+}
+
+.badge-display.tribe-themed {
+    background: var(--tribe-gradient);
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    color: white;
+    padding: 6px 12px;
+    border-radius: 16px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    box-shadow: 0 2px 8px var(--tribe-shadow);
+    transition: all 0.3s ease;
+}
+
+.badge-display.tribe-themed:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 16px var(--tribe-shadow);
+}
+
+/* Encourage button theming */
+.encourage-btn.tribe-themed {
+    background: var(--tribe-gradient-light);
+    border: 1px solid var(--tribe-primary);
+    color: var(--tribe-text);
+    transition: all 0.3s ease;
+}
+
+.encourage-btn.tribe-themed:hover {
+    background: var(--tribe-gradient);
+    color: white;
+    transform: scale(1.05);
+}
+
+.encourage-btn.tribe-themed.encouraged {
+    background: var(--tribe-gradient);
+    color: white;
+    box-shadow: 0 2px 8px var(--tribe-shadow);
+}
+
+/* Leaderboard theming */
+.leaderboard-item.tribe-themed {
+    border-left: 3px solid var(--tribe-primary);
+    background: var(--tribe-bg);
+}
+
+.leaderboard-item.tribe-themed.current-user {
+    background: var(--tribe-gradient-light);
+    border-left-width: 5px;
+    box-shadow: 0 2px 12px var(--tribe-shadow);
+}
+
+.leaderboard-rank.tribe-themed {
+    background: var(--tribe-gradient);
+    color: white;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 0.9rem;
+}
+
+/* Tribe stats with theming */
+.tribe-stat.tribe-themed .tribe-stat__value {
+    color: white;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+}
+
+/* Reflection composer theming */
+.reflection-composer.tribe-themed {
+    border: 2px solid var(--tribe-primary);
+    background: var(--tribe-bg);
+}
+
+.reflection-composer.tribe-themed:focus-within {
+    border-color: var(--tribe-secondary);
+    box-shadow: 0 0 0 3px var(--tribe-shadow);
+}
+
+.reflection-composer__submit.tribe-themed {
+    background: var(--tribe-gradient);
+    border: none;
+    color: white;
+    box-shadow: 0 2px 8px var(--tribe-shadow);
+}
+
+/* Animated tribe transitions */
+.tribe-transition {
+    transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.tribe-transition.changing {
+    opacity: 0.7;
+    transform: scale(0.98);
+}
+
+/* Tribe-specific decorative elements */
+.tribe-decoration {
+    position: relative;
+    overflow: hidden;
+}
+
+.tribe-decoration::after {
+    content: '';
+    position: absolute;
+    top: -50%;
+    right: -50%;
+    width: 100%;
+    height: 100%;
+    background: var(--tribe-gradient);
+    opacity: 0.05;
+    border-radius: 50%;
+    transform: rotate(45deg);
+    pointer-events: none;
+}
+
+/* Mobile responsive adjustments */
+@media (max-width: 768px) {
+    .tribe-badge__icon {
+        width: 60px;
+        height: 60px;
+        font-size: 2rem;
+    }
+    
+    .tribe-badge {
+        flex-direction: column;
+        text-align: center;
+        gap: var(--spacing-md);
+    }
+    
+    .xp-display.tribe-themed {
+        padding: 6px 12px;
+        font-size: 0.9rem;
+    }
+    
+    .badge-display.tribe-themed {
+        padding: 4px 8px;
+        font-size: 0.7rem;
+    }
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+    .tribe-themed {
+        border-width: 3px;
+    }
+    
+    .tribe-badge__icon {
+        border-width: 4px;
+    }
+    
+    .xp-display.tribe-themed,
+    .badge-display.tribe-themed {
+        border: 2px solid currentColor;
+    }
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+    .tribe-badge__icon,
+    .xp-display.tribe-themed,
+    .badge-display.tribe-themed {
+        animation: none;
+    }
+    
+    .tribe-transition {
+        transition: none;
+    }
+    
+    .encourage-btn.tribe-themed:hover,
+    .badge-display.tribe-themed:hover {
+        transform: none;
+    }
+}

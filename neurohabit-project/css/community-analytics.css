@@ -1,0 +1,327 @@
+/* Community Analytics Styles */
+
+.community-analytics-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.community-card {
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+    border: 2px solid #e9ecef;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.community-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: var(--card-accent-color, var(--color-primary));
+    transition: height 0.3s ease;
+}
+
+.community-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+    border-color: var(--card-accent-color, var(--color-primary));
+}
+
+.community-card:hover::before {
+    height: 6px;
+}
+
+/* Tribe-specific colors */
+.community-card--tribe {
+    --card-accent-color: #2563eb;
+}
+
+.community-card--social {
+    --card-accent-color: #ec4899;
+}
+
+.community-card--mission {
+    --card-accent-color: #16a34a;
+}
+
+.community-card--engagement {
+    --card-accent-color: #ea580c;
+}
+
+.community-card__header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.community-card__icon {
+    font-size: 1.8rem;
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.1));
+}
+
+.community-card__title {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--color-text-dark);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.community-card__value {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--card-accent-color, var(--color-primary));
+    margin-bottom: 5px;
+    line-height: 1.2;
+}
+
+.community-card__subtitle {
+    font-size: 0.9rem;
+    color: var(--color-text-dark);
+    font-weight: 500;
+    margin-bottom: 8px;
+}
+
+.community-card__trend {
+    font-size: 0.8rem;
+    color: var(--color-text-light);
+    padding: 4px 8px;
+    background: rgba(0, 0, 0, 0.05);
+    border-radius: 12px;
+    display: inline-block;
+}
+
+/* Community Details Section */
+.community-details {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+    margin-top: 30px;
+}
+
+.community-section {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    border: 2px solid #e9ecef;
+}
+
+.community-section h4 {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--color-text-dark);
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid #f8f9fa;
+}
+
+/* Mission Stats */
+.mission-stats {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.mission-stat {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 0;
+    border-bottom: 1px solid #f1f3f4;
+}
+
+.mission-stat:last-child {
+    border-bottom: none;
+}
+
+.mission-stat__label {
+    font-size: 0.9rem;
+    color: var(--color-text-light);
+    font-weight: 500;
+}
+
+.mission-stat__value {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--color-primary);
+}
+
+/* Engagement Stats */
+.engagement-stats {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.engagement-stat {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 0;
+    border-bottom: 1px solid #f1f3f4;
+}
+
+.engagement-stat:last-child {
+    border-bottom: none;
+}
+
+.engagement-stat__label {
+    font-size: 0.9rem;
+    color: var(--color-text-light);
+    font-weight: 500;
+}
+
+.engagement-stat__value {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--color-secondary);
+}
+
+/* Community Analytics Container */
+#communityAnalyticsContainer {
+    margin-top: 30px;
+}
+
+/* Empty State for Community Analytics */
+.community-empty-state {
+    text-align: center;
+    padding: 40px 20px;
+    background: white;
+    border-radius: 12px;
+    border: 2px solid #e9ecef;
+}
+
+.community-empty-state__icon {
+    font-size: 3rem;
+    margin-bottom: 15px;
+    opacity: 0.6;
+}
+
+.community-empty-state__title {
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: var(--color-text-dark);
+    margin-bottom: 10px;
+}
+
+.community-empty-state__subtitle {
+    font-size: 0.9rem;
+    color: var(--color-text-light);
+    margin-bottom: 20px;
+}
+
+.community-empty-state__action {
+    display: inline-block;
+    padding: 10px 20px;
+    background: var(--color-primary);
+    color: white;
+    text-decoration: none;
+    border-radius: 8px;
+    font-weight: 500;
+    transition: background 0.3s ease;
+}
+
+.community-empty-state__action:hover {
+    background: var(--color-primary-dark);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .community-analytics-grid {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+    
+    .community-details {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+    
+    .community-card {
+        padding: 15px;
+    }
+    
+    .community-card__value {
+        font-size: 1.8rem;
+    }
+    
+    .community-section {
+        padding: 20px;
+    }
+}
+
+@media (max-width: 480px) {
+    .community-card__value {
+        font-size: 1.6rem;
+    }
+    
+    .mission-stat,
+    .engagement-stat {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 5px;
+    }
+    
+    .mission-stat__value,
+    .engagement-stat__value {
+        font-size: 1rem;
+    }
+}
+
+/* Animation for community cards */
+@keyframes communityCardSlideIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.community-card {
+    animation: communityCardSlideIn 0.5s ease-out;
+}
+
+.community-card:nth-child(1) { animation-delay: 0.1s; }
+.community-card:nth-child(2) { animation-delay: 0.2s; }
+.community-card:nth-child(3) { animation-delay: 0.3s; }
+.community-card:nth-child(4) { animation-delay: 0.4s; }
+
+/* Tribe-specific styling enhancements */
+.community-card--tribe .community-card__icon {
+    background: linear-gradient(135deg, #2563eb, #3b82f6);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.community-card--social .community-card__icon {
+    background: linear-gradient(135deg, #ec4899, #f472b6);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.community-card--mission .community-card__icon {
+    background: linear-gradient(135deg, #16a34a, #22c55e);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.community-card--engagement .community-card__icon {
+    background: linear-gradient(135deg, #ea580c, #f97316);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}

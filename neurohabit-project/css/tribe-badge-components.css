@@ -1,0 +1,551 @@
+/* css/tribe-badge-components.css - Tribe badge components with animations */
+
+/* Main tribe badge component */
+.tribe-badge {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-lg);
+    position: relative;
+}
+
+.tribe-badge--animated {
+    transition: all 0.3s ease;
+}
+
+.tribe-badge--pulse .tribe-badge__icon {
+    animation: badge-pulse 1s ease-in-out;
+}
+
+@keyframes badge-pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+}
+
+/* Tribe badge icon */
+.tribe-badge__icon {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.15);
+    border: 3px solid rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(10px);
+    transition: all 0.3s ease;
+    z-index: 1;
+}
+
+.tribe-badge__icon--large {
+    width: 80px;
+    height: 80px;
+    font-size: 2.5rem;
+}
+
+.tribe-badge__icon--medium {
+    width: 60px;
+    height: 60px;
+    font-size: 2rem;
+}
+
+.tribe-badge__icon--small {
+    width: 40px;
+    height: 40px;
+    font-size: 1.5rem;
+}
+
+/* Glowing effect */
+.tribe-badge__glow {
+    position: absolute;
+    top: -10px;
+    left: -10px;
+    right: -10px;
+    bottom: -10px;
+    border-radius: 50%;
+    background: var(--tribe-gradient);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    z-index: -1;
+    filter: blur(8px);
+}
+
+.tribe-badge:hover .tribe-badge__glow {
+    opacity: 0.4;
+    animation: glow-pulse 2s ease-in-out infinite;
+}
+
+@keyframes glow-pulse {
+    0%, 100% { opacity: 0.4; transform: scale(1); }
+    50% { opacity: 0.6; transform: scale(1.1); }
+}
+
+/* Tribe badge info */
+.tribe-badge__info {
+    flex: 1;
+}
+
+.tribe-badge__name {
+    font-size: 2rem;
+    font-weight: 700;
+    margin-bottom: var(--spacing-xs);
+    color: white;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.tribe-badge__description {
+    font-size: 1.1rem;
+    opacity: 0.9;
+    color: white;
+    margin-bottom: var(--spacing-sm);
+}
+
+.tribe-badge__stats {
+    display: flex;
+    gap: var(--spacing-lg);
+}
+
+.tribe-badge__stat {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+.tribe-badge__stat-value {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: white;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+}
+
+.tribe-badge__stat-label {
+    font-size: 0.8rem;
+    opacity: 0.8;
+    color: white;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* Compact tribe badge */
+.tribe-badge-compact {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+    padding: 6px 12px;
+    background: var(--tribe-gradient-light);
+    border: 1px solid var(--tribe-primary);
+    border-radius: 20px;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.tribe-badge-compact--clickable {
+    cursor: pointer;
+}
+
+.tribe-badge-compact--clickable:hover {
+    background: var(--tribe-gradient);
+    color: white;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px var(--tribe-shadow);
+}
+
+.tribe-badge-compact--small {
+    padding: 4px 8px;
+    font-size: 0.8rem;
+}
+
+.tribe-badge-compact--medium {
+    padding: 6px 12px;
+    font-size: 0.9rem;
+}
+
+.tribe-badge-compact--large {
+    padding: 8px 16px;
+    font-size: 1rem;
+}
+
+.tribe-badge-compact__icon {
+    font-size: 1.2em;
+    line-height: 1;
+}
+
+.tribe-badge-compact__name {
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+/* Celebration badge */
+.tribe-celebration-badge {
+    position: relative;
+    background: var(--tribe-gradient);
+    color: white;
+    padding: var(--spacing-md) var(--spacing-lg);
+    border-radius: 12px;
+    box-shadow: 0 8px 32px var(--tribe-shadow);
+    overflow: hidden;
+    animation: celebration-entrance 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes celebration-entrance {
+    0% {
+        opacity: 0;
+        transform: scale(0.5) rotate(-10deg);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1) rotate(0deg);
+    }
+}
+
+.tribe-celebration-badge__content {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-md);
+    position: relative;
+    z-index: 2;
+}
+
+.tribe-celebration-badge__icon {
+    font-size: 2rem;
+    animation: celebration-bounce 2s ease-in-out infinite;
+}
+
+@keyframes celebration-bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-5px); }
+}
+
+.tribe-celebration-badge__text {
+    flex: 1;
+}
+
+.tribe-celebration-badge__title {
+    font-size: 1.2rem;
+    font-weight: 700;
+    margin-bottom: var(--spacing-xs);
+}
+
+.tribe-celebration-badge__subtitle {
+    font-size: 0.9rem;
+    opacity: 0.9;
+}
+
+.tribe-celebration-badge__sparkles {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.sparkle {
+    position: absolute;
+    background: rgba(255, 255, 255, 0.8);
+    border-radius: 50%;
+    animation: sparkle-float 3s ease-in-out infinite;
+}
+
+@keyframes sparkle-float {
+    0%, 100% {
+        opacity: 0;
+        transform: translateY(0) scale(0);
+    }
+    50% {
+        opacity: 1;
+        transform: translateY(-20px) scale(1);
+    }
+}
+
+/* Tribe selector component */
+.tribe-selector {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.tribe-selector__header {
+    text-align: center;
+    margin-bottom: var(--spacing-xl);
+}
+
+.tribe-selector__header h3 {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--color-text-dark);
+    margin-bottom: var(--spacing-sm);
+}
+
+.tribe-selector__header p {
+    color: var(--color-text-light);
+    font-size: 1.1rem;
+}
+
+.tribe-selector__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: var(--spacing-lg);
+}
+
+.tribe-selector__option {
+    position: relative;
+    background: var(--color-background-light);
+    border: 2px solid transparent;
+    border-radius: 12px;
+    padding: var(--spacing-lg);
+    cursor: pointer;
+    transition: all 0.3s ease;
+    overflow: hidden;
+}
+
+.tribe-selector__option::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: var(--color-border);
+    transition: all 0.3s ease;
+}
+
+.tribe-selector__option:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+    border-color: var(--color-primary);
+}
+
+.tribe-selector__option--current {
+    border-color: var(--color-primary);
+    background: rgba(37, 99, 235, 0.05);
+}
+
+.tribe-selector__option--current::before {
+    background: var(--color-primary);
+}
+
+.tribe-selector__option--recommended {
+    border-color: var(--color-secondary);
+    background: rgba(124, 58, 237, 0.05);
+}
+
+.tribe-selector__option--recommended::before {
+    background: var(--color-secondary);
+}
+
+.tribe-selector__badge {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-md);
+    margin-bottom: var(--spacing-md);
+}
+
+.tribe-selector__icon {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.8rem;
+    color: white;
+    flex-shrink: 0;
+}
+
+.tribe-selector__info {
+    flex: 1;
+}
+
+.tribe-selector__name {
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--color-text-dark);
+    margin-bottom: var(--spacing-xs);
+}
+
+.tribe-selector__description {
+    color: var(--color-text-light);
+    line-height: 1.4;
+}
+
+.tribe-selector__recommended-badge,
+.tribe-selector__current-badge {
+    position: absolute;
+    top: var(--spacing-sm);
+    right: var(--spacing-sm);
+    padding: 4px 8px;
+    border-radius: 12px;
+    font-size: 0.7rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.tribe-selector__recommended-badge {
+    background: var(--color-secondary);
+    color: white;
+}
+
+.tribe-selector__current-badge {
+    background: var(--color-primary);
+    color: white;
+}
+
+/* Tribe change notification */
+.tribe-change-notification {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    background: var(--tribe-gradient);
+    color: white;
+    padding: var(--spacing-lg);
+    border-radius: 12px;
+    box-shadow: 0 8px 32px var(--tribe-shadow);
+    z-index: 1000;
+    max-width: 350px;
+    transform: translateX(100%);
+    opacity: 0;
+    transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.tribe-change-notification--show {
+    transform: translateX(0);
+    opacity: 1;
+}
+
+.tribe-change-notification--hide {
+    transform: translateX(100%);
+    opacity: 0;
+}
+
+.tribe-change-notification__content {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-md);
+}
+
+.tribe-change-notification__icon {
+    font-size: 2rem;
+    animation: notification-bounce 2s ease-in-out infinite;
+}
+
+@keyframes notification-bounce {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+}
+
+.tribe-change-notification__text {
+    flex: 1;
+}
+
+.tribe-change-notification__title {
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin-bottom: var(--spacing-xs);
+}
+
+.tribe-change-notification__subtitle {
+    font-size: 0.9rem;
+    opacity: 0.9;
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+    .tribe-badge {
+        flex-direction: column;
+        text-align: center;
+        gap: var(--spacing-md);
+    }
+    
+    .tribe-badge__name {
+        font-size: 1.5rem;
+    }
+    
+    .tribe-badge__description {
+        font-size: 1rem;
+    }
+    
+    .tribe-badge__stats {
+        justify-content: center;
+        gap: var(--spacing-md);
+    }
+    
+    .tribe-selector__grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .tribe-change-notification {
+        top: 10px;
+        right: 10px;
+        left: 10px;
+        max-width: none;
+    }
+    
+    .tribe-change-notification--show,
+    .tribe-change-notification--hide {
+        transform: translateY(-100%);
+    }
+    
+    .tribe-change-notification--show {
+        transform: translateY(0);
+    }
+}
+
+@media (max-width: 480px) {
+    .tribe-badge__icon--large {
+        width: 60px;
+        height: 60px;
+        font-size: 2rem;
+    }
+    
+    .tribe-badge-compact {
+        padding: 4px 8px;
+        font-size: 0.8rem;
+    }
+    
+    .tribe-selector__option {
+        padding: var(--spacing-md);
+    }
+    
+    .tribe-selector__badge {
+        flex-direction: column;
+        text-align: center;
+        gap: var(--spacing-sm);
+    }
+}
+
+/* High contrast mode */
+@media (prefers-contrast: high) {
+    .tribe-badge__icon {
+        border-width: 4px;
+    }
+    
+    .tribe-badge-compact {
+        border-width: 2px;
+    }
+    
+    .tribe-selector__option {
+        border-width: 3px;
+    }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+    .tribe-badge--animated,
+    .tribe-badge__icon,
+    .tribe-badge-compact,
+    .tribe-celebration-badge,
+    .tribe-change-notification {
+        animation: none;
+        transition: none;
+    }
+    
+    .tribe-selector__option:hover {
+        transform: none;
+    }
+    
+    .sparkle {
+        display: none;
+    }
+}

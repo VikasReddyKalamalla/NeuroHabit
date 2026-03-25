@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NeuroHabit - Analytics</title>
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="components/header-nav/header-nav.css">
+    <link rel="stylesheet" href="components/stat-card/stat-card.css">
+    <link rel="stylesheet" href="components/empty-state/empty-state.css">
+    <link rel="stylesheet" href="components/analytics/analytics.css">
+    <link rel="stylesheet" href="components/neuro-mirror/neuro-mirror.css">
+    <link rel="stylesheet" href="css/community-analytics.css">
+    <link rel="stylesheet" href="css/notification-system.css">
+    <link rel="stylesheet" href="css/navigation-transitions.css">
+    <link rel="stylesheet" href="css/layout-fixes.css">
+    
+    <!-- Initialize theme immediately -->
+    <script src="js/theme-init.js"></script>
+</head>
+<body>
+
+    <header class="header-nav">
+        <div class="header-nav__content container">
+            <div class="header-nav__logo-group">
+                <div class="header-nav__logo-icon"></div>
+                <span class="header-nav__app-name">NeuroHabit</span>
+            </div>
+            
+            <nav class="header-nav__links">
+                <a href="dashboard.html" class="header-nav__link" data-page="dashboard">
+                    <span class="header-nav__link-icon">🏠</span> Dashboard
+                </a>
+                <a href="aicoach.html" class="header-nav__link" data-page="aicoach">
+                    <span class="header-nav__link-icon">🤖</span> AI Coach
+                </a>
+                <a href="quest-mode.html" class="header-nav__link" data-page="quest-mode">
+                    <span class="header-nav__link-icon">⚔️</span> Quest Mode
+                </a>
+                <a href="analytics.html" class="header-nav__link header-nav__link--active" data-page="analytics">
+                    <span class="header-nav__link-icon">📊</span> Analytics
+                </a>
+                <a href="neurotribe.html" class="header-nav__link" data-page="neurotribe">
+                    <span class="header-nav__link-icon">🌟</span> NeuroTribe
+                </a>
+                <a href="settings.html" class="header-nav__link" data-page="settings">
+                    <span class="header-nav__link-icon">⚙️</span> Settings
+                </a>
+            </nav>
+
+            <div class="header-nav__user-info">
+                <span class="header-nav__username">User Novice • 25 XP</span>
+                <a href="index.html" class="header-nav__logout">🚪</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        
+        <section class="page-header">
+            <div class="page-header__icon page-header__icon--analytics">📊</div> 
+            <div>
+                <h1 class="page-header__title">Analytics</h1>
+                <p class="page-header__subtitle">Track your progress and insights</p>
+            </div>
+        </section>
+
+        <div class="stat-card-grid">
+            <div class="stat-card">
+                <div class="stat-card__header">
+                    <span class="stat-card__title">Total Habits</span>
+                </div>
+                <div class="stat-card__value stat-card__value--teal" data-stat="total-habits">0</div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-card__header">
+                    <span class="stat-card__title">Total Completions</span>
+                </div>
+                <div class="stat-card__value stat-card__value--blue" data-stat="total-completions">0</div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-card__header">
+                    <span class="stat-card__title">Current Level</span>
+                </div>
+                <div class="stat-card__value stat-card__value--purple" data-stat="level">Novice</div>
+                <div class="stat-card__footer" data-stat="xp">0 XP</div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-card__header">
+                    <span class="stat-card__title">Current Tribe</span>
+                </div>
+                <div class="stat-card__value stat-card__value--orange" data-stat="current-tribe">No Tribe</div>
+                <div class="stat-card__footer" data-stat="tribe-xp">0 XP</div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-card__header">
+                    <span class="stat-card__title">Social Impact</span>
+                </div>
+                <div class="stat-card__value stat-card__value--pink" data-stat="social-impact">0</div>
+                <div class="stat-card__footer">Impact Score</div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-card__header">
+                    <span class="stat-card__title">Missions Completed</span>
+                </div>
+                <div class="stat-card__value stat-card__value--green" data-stat="missions-completed">0</div>
+                <div class="stat-card__footer" data-stat="active-missions">0 active</div>
+            </div>
+        </div>
+
+        <!-- NeuroMirror Section -->
+        <div id="neuroMirrorContainer"></div>
+
+        <div class="card-section">
+            <h2 class="section-title">Category Breakdown</h2>
+            <div id="categoryBreakdown"></div>
+        </div>
+
+        <div class="card-section">
+            <h2 class="section-title">Achievements</h2>
+            <div id="achievementsContainer"></div>
+        </div>
+
+        <div class="card-section">
+            <h2 class="section-title">Community Analytics</h2>
+            <div id="communityAnalyticsContainer">
+                <div class="community-empty-state">
+                    <div class="community-empty-state__icon">🌟</div>
+                    <div class="community-empty-state__title">Join NeuroTribe Community</div>
+                    <div class="community-empty-state__subtitle">Connect with like-minded individuals and track your community impact</div>
+                    <a href="neurotribe.html" class="community-empty-state__action">Join NeuroTribe</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="card-section">
+            <h2 class="section-title">Leaderboard</h2>
+            <div id="leaderboardContainer"></div>
+        </div>
+
+    </main>
+
+    <script src="js/persistent-storage.js"></script>
+    <script src="js/user-initialization.js"></script>
+    <script src="js/user-session.js"></script>
+    <script src="js/habit-manager.js"></script>
+    <script src="js/page-init.js"></script>
+    <script src="js/session-sync-manager.js"></script>
+    <script src="js/navigation-manager.js"></script>
+    <script src="js/notification-system.js"></script>
+    <script src="js/neurotribe-data-models.js"></script>
+    <script src="js/community-analytics-integration.js"></script>
+    <script src="components/theme-switcher/theme-switcher.js"></script>
+    <script src="components/neuro-mirror/neuro-mirror.js"></script>
+    <script src="components/analytics/analytics.js"></script>
+</body>
+</html>

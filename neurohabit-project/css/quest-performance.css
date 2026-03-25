@@ -1,0 +1,344 @@
+/* css/quest-performance.css - Performance Optimized Animations */
+
+/* Performance Optimization Base Rules */
+* {
+    /* Enable hardware acceleration for better performance */
+    -webkit-transform: translateZ(0);
+    -moz-transform: translateZ(0);
+    -ms-transform: translateZ(0);
+    -o-transform: translateZ(0);
+    transform: translateZ(0);
+}
+
+/* Optimized Quest Card Animations */
+.quest-card {
+    /* Use transform and opacity for smooth 60fps animations */
+    will-change: transform, opacity;
+    backface-visibility: hidden;
+    perspective: 1000px;
+    transform-style: preserve-3d;
+}
+
+.quest-card:hover {
+    /* Use transform instead of changing layout properties */
+    transform: translateY(-4px) scale(1.02) translateZ(0);
+    transition: transform 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Optimized Progress Bar Animations */
+.quest-card__progress-fill {
+    /* Use transform for width changes instead of width property */
+    transform-origin: left center;
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.quest-card__progress-fill--animate {
+    animation: progressFill 1s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+@keyframes progressFill {
+    from {
+        transform: scaleX(0);
+    }
+    to {
+        transform: scaleX(1);
+    }
+}
+
+/* Optimized Particle Effects */
+.quest-card__particle {
+    position: absolute;
+    width: 4px;
+    height: 4px;
+    background: var(--quest-gold);
+    border-radius: 50%;
+    pointer-events: none;
+    will-change: transform, opacity;
+    animation: particleFloat 2s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+@keyframes particleFloat {
+    0% {
+        transform: translateY(0) scale(0) rotate(0deg);
+        opacity: 1;
+    }
+    50% {
+        transform: translateY(-20px) scale(1) rotate(180deg);
+        opacity: 0.8;
+    }
+    100% {
+        transform: translateY(-40px) scale(0) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* Optimized Completion Animation */
+.quest-card--completing {
+    animation: questComplete 2s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+@keyframes questComplete {
+    0% {
+        transform: scale(1) rotate(0deg);
+        box-shadow: var(--quest-shadow);
+    }
+    25% {
+        transform: scale(1.05) rotate(1deg);
+        box-shadow: var(--quest-completion-glow);
+    }
+    50% {
+        transform: scale(1.1) rotate(-1deg);
+        box-shadow: var(--quest-completion-glow);
+    }
+    75% {
+        transform: scale(1.05) rotate(0.5deg);
+        box-shadow: var(--quest-completion-glow);
+    }
+    100% {
+        transform: scale(1) rotate(0deg);
+        box-shadow: var(--quest-shadow);
+    }
+}
+
+/* Optimized Glow Effects */
+.quest-card__glow {
+    position: absolute;
+    top: -2px;
+    left: -2px;
+    right: -2px;
+    bottom: -2px;
+    border-radius: inherit;
+    opacity: 0;
+    transition: opacity 0.2s ease-out;
+    pointer-events: none;
+    z-index: -1;
+}
+
+.quest-card:hover .quest-card__glow {
+    opacity: 0.6;
+}
+
+.quest-card__glow--focus {
+    background: var(--quest-focus);
+    filter: blur(8px);
+}
+
+.quest-card__glow--discipline {
+    background: var(--quest-discipline);
+    filter: blur(8px);
+}
+
+.quest-card__glow--mindset {
+    background: var(--quest-mindset);
+    filter: blur(8px);
+}
+
+.quest-card__glow--wellbeing {
+    background: var(--quest-wellbeing);
+    filter: blur(8px);
+}
+
+/* Optimized Zone Transitions */
+.quest-zone {
+    transition: transform 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    will-change: transform;
+}
+
+.quest-zone:hover {
+    transform: translateX(4px) translateZ(0);
+}
+
+/* Optimized Modal Animations */
+.quest-modal {
+    opacity: 0;
+    transform: scale(0.9) translateZ(0);
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    will-change: transform, opacity;
+}
+
+.quest-modal--visible {
+    opacity: 1;
+    transform: scale(1) translateZ(0);
+}
+
+/* Performance-Optimized Loading States */
+.quest-card--loading {
+    animation: questCardPulse 1.5s ease-in-out infinite;
+}
+
+@keyframes questCardPulse {
+    0%, 100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.7;
+    }
+}
+
+/* Optimized Confetti Animation */
+.quest-completion-particle {
+    position: absolute;
+    width: 6px;
+    height: 6px;
+    pointer-events: none;
+    will-change: transform, opacity;
+}
+
+.quest-completion-particle--confetti {
+    animation: confettiFall 3s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+@keyframes confettiFall {
+    0% {
+        transform: translateY(-100vh) rotate(0deg) scale(1);
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(100vh) rotate(720deg) scale(0);
+        opacity: 0;
+    }
+}
+
+/* Mobile Performance Optimizations */
+@media (max-width: 768px) {
+    /* Reduce animation complexity on mobile */
+    .quest-card:hover {
+        transform: translateY(-2px) translateZ(0);
+    }
+    
+    /* Disable particle effects on mobile for better performance */
+    .quest-card__particle,
+    .quest-completion-particle {
+        display: none;
+    }
+    
+    /* Simplify glow effects on mobile */
+    .quest-card__glow {
+        filter: none;
+        background: rgba(255, 255, 255, 0.1);
+    }
+}
+
+/* Reduced Motion Support */
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+    
+    .quest-card:hover {
+        transform: none;
+    }
+    
+    .quest-card__particle,
+    .quest-completion-particle {
+        display: none;
+    }
+}
+
+/* High Performance Mode (for slower devices) */
+.quest-mode--performance .quest-card__glow,
+.quest-mode--performance .quest-card__particle,
+.quest-mode--performance .quest-completion-particle {
+    display: none;
+}
+
+.quest-mode--performance .quest-card:hover {
+    transform: translateY(-2px) translateZ(0);
+}
+
+/* GPU Acceleration Helpers */
+.gpu-accelerated {
+    transform: translateZ(0);
+    will-change: transform;
+    backface-visibility: hidden;
+    perspective: 1000px;
+}
+
+/* Optimized Grid Layout for Quest Cards */
+.quest-cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: var(--spacing-md);
+    /* Use contain for better layout performance */
+    contain: layout style;
+}
+
+/* Optimized Scroll Performance */
+.quest-dashboard {
+    /* Enable smooth scrolling with momentum */
+    -webkit-overflow-scrolling: touch;
+    scroll-behavior: smooth;
+}
+
+/* Optimized Text Rendering */
+.quest-card__title,
+.quest-card__storyline {
+    /* Optimize text rendering for better performance */
+    text-rendering: optimizeSpeed;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+/* Critical Performance Animations Only */
+.quest-card__progress-bar {
+    /* Use transform instead of width for better performance */
+    overflow: hidden;
+    position: relative;
+}
+
+.quest-card__progress-fill {
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 100%;
+    background: var(--quest-primary);
+    transform-origin: left center;
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Optimized Button Interactions */
+.quest-card__action-btn {
+    transition: transform 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+    will-change: transform;
+}
+
+.quest-card__action-btn:hover {
+    transform: translateY(-1px) translateZ(0);
+}
+
+.quest-card__action-btn:active {
+    transform: translateY(0) translateZ(0);
+}
+
+/* Performance Monitoring Styles */
+.performance-monitor {
+    position: fixed;
+    top: 10px;
+    right: 10px;
+    background: rgba(0, 0, 0, 0.8);
+    color: white;
+    padding: 8px 12px;
+    border-radius: 4px;
+    font-family: monospace;
+    font-size: 12px;
+    z-index: 10000;
+    display: none;
+}
+
+.performance-monitor--visible {
+    display: block;
+}
+
+.performance-monitor__fps {
+    color: #4CAF50;
+}
+
+.performance-monitor__fps--warning {
+    color: #FF9800;
+}
+
+.performance-monitor__fps--critical {
+    color: #F44336;
+}

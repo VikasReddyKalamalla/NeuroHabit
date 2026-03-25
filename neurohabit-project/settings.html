@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NeuroHabit - Settings</title>
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="components/header-nav/header-nav.css">
+    <link rel="stylesheet" href="components/profile-form/profile-form.css">
+    <link rel="stylesheet" href="components/profile-section/profile-section.css">
+    <link rel="stylesheet" href="components/stat-card/stat-card.css">
+    <link rel="stylesheet" href="components/theme-switcher/theme-switcher.css">
+    <link rel="stylesheet" href="components/account-actions/account-actions.css">
+    <link rel="stylesheet" href="css/notification-system.css">
+    <link rel="stylesheet" href="css/notification-preferences.css">
+    <link rel="stylesheet" href="css/navigation-transitions.css">
+    <link rel="stylesheet" href="css/layout-fixes.css">
+    
+    <!-- Initialize theme immediately -->
+    <script src="js/theme-init.js"></script>
+</head>
+<body>
+
+    <header class="header-nav">
+        <div class="header-nav__content container">
+            <div class="header-nav__logo-group">
+                <div class="header-nav__logo-icon"></div>
+                <span class="header-nav__app-name">NeuroHabit</span>
+            </div>
+            
+            <nav class="header-nav__links">
+                <a href="dashboard.html" class="header-nav__link" data-page="dashboard">
+                    <span class="header-nav__link-icon">🏠</span> Dashboard
+                </a>
+                <a href="aicoach.html" class="header-nav__link" data-page="aicoach">
+                    <span class="header-nav__link-icon">🤖</span> AI Coach
+                </a>
+                <a href="quest-mode.html" class="header-nav__link" data-page="quest-mode">
+                    <span class="header-nav__link-icon">⚔️</span> Quest Mode
+                </a>
+                <a href="analytics.html" class="header-nav__link" data-page="analytics">
+                    <span class="header-nav__link-icon">📊</span> Analytics
+                </a>
+                <a href="neurotribe.html" class="header-nav__link" data-page="neurotribe">
+                    <span class="header-nav__link-icon">🌟</span> NeuroTribe
+                </a>
+                <a href="settings.html" class="header-nav__link header-nav__link--active" data-page="settings">
+                    <span class="header-nav__link-icon">⚙️</span> Settings
+                </a>
+            </nav>
+
+            <div class="header-nav__user-info">
+                <span class="header-nav__username">User Novice • 25 XP</span>
+                <a href="index.html" class="header-nav__logout">🚪</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        
+        <section class="page-header">
+            <div class="page-header__icon page-header__icon--gray"></div> 
+            <div>
+                <h1 class="page-header__title">Settings</h1>
+                <p class="page-header__subtitle">Manage your account</p>
+            </div>
+        </section>
+
+        <section class="card-section profile-section">
+            <!-- Profile section will be rendered by JavaScript -->
+        </section>
+
+        <section class="card-section theme-section">
+            <h2 class="section-title">🎨 Theme Customization</h2>
+            <p style="color: var(--color-text-light); margin-bottom: 20px;">Choose a theme that matches your vibe</p>
+            
+            <div class="theme-grid">
+                <div class="theme-card theme-card--default" data-theme="default">
+                    <div class="theme-card__preview">
+                        <div class="theme-card__colors">
+                            <div class="theme-card__color-dot" style="background: #1ed39f;"></div>
+                            <div class="theme-card__color-dot" style="background: #794a9a;"></div>
+                            <div class="theme-card__color-dot" style="background: #8874e0;"></div>
+                        </div>
+                    </div>
+                    <div class="theme-card__name">
+                        <span class="default-badge">⭐ Default</span>
+                        Mint Fresh
+                    </div>
+                    <div class="theme-card__description">Cool & refreshing - Perfect for new users</div>
+                </div>
+
+                <div class="theme-card" data-theme="sunset">
+                    <div class="theme-card__preview">
+                        <div class="theme-card__colors">
+                            <div class="theme-card__color-dot" style="background: #ff6b6b;"></div>
+                            <div class="theme-card__color-dot" style="background: #feca57;"></div>
+                            <div class="theme-card__color-dot" style="background: #ee5a6f;"></div>
+                        </div>
+                    </div>
+                    <div class="theme-card__name">Sunset Vibes</div>
+                    <div class="theme-card__description">Warm & energetic</div>
+                </div>
+
+                <div class="theme-card" data-theme="ocean">
+                    <div class="theme-card__preview">
+                        <div class="theme-card__colors">
+                            <div class="theme-card__color-dot" style="background: #4facfe;"></div>
+                            <div class="theme-card__color-dot" style="background: #00f2fe;"></div>
+                            <div class="theme-card__color-dot" style="background: #00b4db;"></div>
+                        </div>
+                    </div>
+                    <div class="theme-card__name">Ocean Breeze</div>
+                    <div class="theme-card__description">Calm & focused</div>
+                </div>
+
+                <div class="theme-card" data-theme="lavender">
+                    <div class="theme-card__preview">
+                        <div class="theme-card__colors">
+                            <div class="theme-card__color-dot" style="background: #c471ed;"></div>
+                            <div class="theme-card__color-dot" style="background: #f64f59;"></div>
+                            <div class="theme-card__color-dot" style="background: #a8edea;"></div>
+                        </div>
+                    </div>
+                    <div class="theme-card__name">Lavender Dream</div>
+                    <div class="theme-card__description">Soft & peaceful</div>
+                </div>
+
+                <div class="theme-card" data-theme="forest">
+                    <div class="theme-card__preview">
+                        <div class="theme-card__colors">
+                            <div class="theme-card__color-dot" style="background: #56ab2f;"></div>
+                            <div class="theme-card__color-dot" style="background: #a8e063;"></div>
+                            <div class="theme-card__color-dot" style="background: #38a169;"></div>
+                        </div>
+                    </div>
+                    <div class="theme-card__name">Forest Green</div>
+                    <div class="theme-card__description">Natural & grounded</div>
+                </div>
+
+                <div class="theme-card" data-theme="midnight">
+                    <div class="theme-card__preview">
+                        <div class="theme-card__colors">
+                            <div class="theme-card__color-dot" style="background: #4ca1af;"></div>
+                            <div class="theme-card__color-dot" style="background: #2c3e50;"></div>
+                            <div class="theme-card__color-dot" style="background: #3498db;"></div>
+                        </div>
+                    </div>
+                    <div class="theme-card__name">Midnight Blue</div>
+                    <div class="theme-card__description">Deep & mysterious</div>
+                </div>
+
+                <div class="theme-card" data-theme="candy">
+                    <div class="theme-card__preview">
+                        <div class="theme-card__colors">
+                            <div class="theme-card__color-dot" style="background: #f093fb;"></div>
+                            <div class="theme-card__color-dot" style="background: #f5576c;"></div>
+                            <div class="theme-card__color-dot" style="background: #fa709a;"></div>
+                        </div>
+                    </div>
+                    <div class="theme-card__name">Candy Pop</div>
+                    <div class="theme-card__description">Sweet & playful</div>
+                </div>
+
+                <div class="theme-card" data-theme="neon">
+                    <div class="theme-card__preview">
+                        <div class="theme-card__colors">
+                            <div class="theme-card__color-dot" style="background: #fa709a;"></div>
+                            <div class="theme-card__color-dot" style="background: #fee140;"></div>
+                            <div class="theme-card__color-dot" style="background: #ff6b9d;"></div>
+                        </div>
+                    </div>
+                    <div class="theme-card__name">Neon Glow</div>
+                    <div class="theme-card__description">Bold & electric</div>
+                </div>
+
+                <div class="theme-card" data-theme="cosmic">
+                    <div class="theme-card__preview">
+                        <div class="theme-card__colors">
+                            <div class="theme-card__color-dot" style="background: #667eea;"></div>
+                            <div class="theme-card__color-dot" style="background: #764ba2;"></div>
+                            <div class="theme-card__color-dot" style="background: #8b5cf6;"></div>
+                        </div>
+                    </div>
+                    <div class="theme-card__name">Cosmic Purple</div>
+                    <div class="theme-card__description">Mystical & creative</div>
+                </div>
+
+                <div class="theme-card" data-theme="peach">
+                    <div class="theme-card__preview">
+                        <div class="theme-card__colors">
+                            <div class="theme-card__color-dot" style="background: #fcb69f;"></div>
+                            <div class="theme-card__color-dot" style="background: #ffecd2;"></div>
+                            <div class="theme-card__color-dot" style="background: #ff9a76;"></div>
+                        </div>
+                    </div>
+                    <div class="theme-card__name">Peachy Keen</div>
+                    <div class="theme-card__description">Gentle & warm</div>
+                </div>
+
+                <div class="theme-card" data-theme="arcticblue">
+                    <div class="theme-card__preview">
+                        <div class="theme-card__colors">
+                            <div class="theme-card__color-dot" style="background: #5dade2;"></div>
+                            <div class="theme-card__color-dot" style="background: #3498db;"></div>
+                            <div class="theme-card__color-dot" style="background: #2980b9;"></div>
+                        </div>
+                    </div>
+                    <div class="theme-card__name">Arctic Blue</div>
+                    <div class="theme-card__description">Crisp & clean</div>
+                </div>
+
+                <div class="theme-card" data-theme="zengarden">
+                    <div class="theme-card__preview">
+                        <div class="theme-card__colors">
+                            <div class="theme-card__color-dot" style="background: #7dcea0;"></div>
+                            <div class="theme-card__color-dot" style="background: #52be80;"></div>
+                            <div class="theme-card__color-dot" style="background: #27ae60;"></div>
+                        </div>
+                    </div>
+                    <div class="theme-card__name">Zen Garden</div>
+                    <div class="theme-card__description">Peaceful & balanced</div>
+                </div>
+
+                <div class="theme-card" data-theme="softgraphite">
+                    <div class="theme-card__preview">
+                        <div class="theme-card__colors">
+                            <div class="theme-card__color-dot" style="background: #85929e;"></div>
+                            <div class="theme-card__color-dot" style="background: #5d6d7e;"></div>
+                            <div class="theme-card__color-dot" style="background: #34495e;"></div>
+                        </div>
+                    </div>
+                    <div class="theme-card__name">Soft Graphite</div>
+                    <div class="theme-card__description">Elegant & minimal</div>
+                </div>
+
+                <div class="theme-card" data-theme="nordiccalm">
+                    <div class="theme-card__preview">
+                        <div class="theme-card__colors">
+                            <div class="theme-card__color-dot" style="background: #aed6f1;"></div>
+                            <div class="theme-card__color-dot" style="background: #85c1e9;"></div>
+                            <div class="theme-card__color-dot" style="background: #5dade2;"></div>
+                        </div>
+                    </div>
+                    <div class="theme-card__name">Nordic Calm</div>
+                    <div class="theme-card__description">Serene & modern</div>
+                </div>
+
+                <div class="theme-card" data-theme="mintmomentum">
+                    <div class="theme-card__preview">
+                        <div class="theme-card__colors">
+                            <div class="theme-card__color-dot" style="background: #48c9b0;"></div>
+                            <div class="theme-card__color-dot" style="background: #1abc9c;"></div>
+                            <div class="theme-card__color-dot" style="background: #16a085;"></div>
+                        </div>
+                    </div>
+                    <div class="theme-card__name">Mint Momentum</div>
+                    <div class="theme-card__description">Fresh & energizing</div>
+                </div>
+
+                <div class="theme-card" data-theme="sunrisegradient">
+                    <div class="theme-card__preview">
+                        <div class="theme-card__colors">
+                            <div class="theme-card__color-dot" style="background: #f8b739;"></div>
+                            <div class="theme-card__color-dot" style="background: #f39c12;"></div>
+                            <div class="theme-card__color-dot" style="background: #e67e22;"></div>
+                        </div>
+                    </div>
+                    <div class="theme-card__name">Sunrise Gradient</div>
+                    <div class="theme-card__description">Warm & inspiring</div>
+                </div>
+
+                <div class="theme-card" data-theme="deepocean">
+                    <div class="theme-card__preview">
+                        <div class="theme-card__colors">
+                            <div class="theme-card__color-dot" style="background: #3498db;"></div>
+                            <div class="theme-card__color-dot" style="background: #2874a6;"></div>
+                            <div class="theme-card__color-dot" style="background: #1f618d;"></div>
+                        </div>
+                    </div>
+                    <div class="theme-card__name">Deep Ocean</div>
+                    <div class="theme-card__description">Profound & focused</div>
+                </div>
+
+                <div class="theme-card" data-theme="lime">
+                    <div class="theme-card__preview">
+                        <div class="theme-card__colors">
+                            <div class="theme-card__color-dot" style="background: #a9dfbf;"></div>
+                            <div class="theme-card__color-dot" style="background: #7dcea0;"></div>
+                            <div class="theme-card__color-dot" style="background: #52be80;"></div>
+                        </div>
+                    </div>
+                    <div class="theme-card__name">Lime</div>
+                    <div class="theme-card__description">Zesty & vibrant</div>
+                </div>
+
+                <div class="theme-card" data-theme="vibrantcoral">
+                    <div class="theme-card__preview">
+                        <div class="theme-card__colors">
+                            <div class="theme-card__color-dot" style="background: #ec7063;"></div>
+                            <div class="theme-card__color-dot" style="background: #e74c3c;"></div>
+                            <div class="theme-card__color-dot" style="background: #cb4335;"></div>
+                        </div>
+                    </div>
+                    <div class="theme-card__name">Vibrant Coral</div>
+                    <div class="theme-card__description">Bold & lively</div>
+                </div>
+
+                <div class="theme-card" data-theme="highcontrastpurple">
+                    <div class="theme-card__preview">
+                        <div class="theme-card__colors">
+                            <div class="theme-card__color-dot" style="background: #9b59b6;"></div>
+                            <div class="theme-card__color-dot" style="background: #8e44ad;"></div>
+                            <div class="theme-card__color-dot" style="background: #7d3c98;"></div>
+                        </div>
+                    </div>
+                    <div class="theme-card__name">High Contrast Purple</div>
+                    <div class="theme-card__description">Striking & bold</div>
+                </div>
+
+                <div class="theme-card" data-theme="monochromeaccent">
+                    <div class="theme-card__preview">
+                        <div class="theme-card__colors">
+                            <div class="theme-card__color-dot" style="background: #5d6d7e;"></div>
+                            <div class="theme-card__color-dot" style="background: #34495e;"></div>
+                            <div class="theme-card__color-dot" style="background: #2c3e50;"></div>
+                        </div>
+                    </div>
+                    <div class="theme-card__name">Monochrome Accent</div>
+                    <div class="theme-card__description">Classic & refined</div>
+                </div>
+
+                <div class="theme-card" data-theme="deepforest">
+                    <div class="theme-card__preview">
+                        <div class="theme-card__colors">
+                            <div class="theme-card__color-dot" style="background: #27ae60;"></div>
+                            <div class="theme-card__color-dot" style="background: #229954;"></div>
+                            <div class="theme-card__color-dot" style="background: #1e8449;"></div>
+                        </div>
+                    </div>
+                    <div class="theme-card__name">Deep Forest</div>
+                    <div class="theme-card__description">Rich & grounded</div>
+                </div>
+
+                <div class="theme-card" data-theme="midnightslate">
+                    <div class="theme-card__preview">
+                        <div class="theme-card__colors">
+                            <div class="theme-card__color-dot" style="background: #5d6d7e;"></div>
+                            <div class="theme-card__color-dot" style="background: #34495e;"></div>
+                            <div class="theme-card__color-dot" style="background: #2c3e50;"></div>
+                        </div>
+                    </div>
+                    <div class="theme-card__name">Midnight Slate</div>
+                    <div class="theme-card__description">Dark & sophisticated</div>
+                </div>
+
+                <div class="theme-card" data-theme="onyx">
+                    <div class="theme-card__preview">
+                        <div class="theme-card__colors">
+                            <div class="theme-card__color-dot" style="background: #566573;"></div>
+                            <div class="theme-card__color-dot" style="background: #34495e;"></div>
+                            <div class="theme-card__color-dot" style="background: #2c3e50;"></div>
+                        </div>
+                    </div>
+                    <div class="theme-card__name">Onyx</div>
+                    <div class="theme-card__description">Sleek & powerful</div>
+                </div>
+
+                <div class="theme-card" data-theme="papertexture">
+                    <div class="theme-card__preview">
+                        <div class="theme-card__colors">
+                            <div class="theme-card__color-dot" style="background: #d4a574;"></div>
+                            <div class="theme-card__color-dot" style="background: #b8956a;"></div>
+                            <div class="theme-card__color-dot" style="background: #9c7a5c;"></div>
+                        </div>
+                    </div>
+                    <div class="theme-card__name">Paper Texture</div>
+                    <div class="theme-card__description">Warm & natural</div>
+                </div>
+            </div>
+        </section>
+
+        <section class="card-section notification-section">
+            <h2 class="section-title">🔔 Notification Preferences</h2>
+            <p style="color: var(--color-text-light); margin-bottom: 20px;">Customize how and when you receive notifications</p>
+            
+            <div id="notificationPreferences">
+                <!-- Notification preferences will be rendered by JavaScript -->
+            </div>
+        </section>
+
+        <section class="card-section account-stats-section">
+            <h2 class="section-title">Account Stats</h2>
+            
+            <div class="account-stats-grid">
+                <div class="stat-item">
+                    <span class="stat-item__value stat-item__value--teal">15</span>
+                    <span class="stat-item__label">Total XP</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-item__value stat-item__value--purple">Novice</span>
+                    <span class="stat-item__label">Level</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-item__value stat-item__value--orange">0</span>
+                    <span class="stat-item__label">Streak</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-item__value stat-item__value--gray">Member Since</span>
+                    <span class="stat-item__label">19/10/2025</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="card-section account-actions-section">
+            <h2 class="section-title">⚡ Account Actions</h2>
+            <p class="section-description">Quick actions to manage your NeuroHabit experience</p>
+            
+            <div class="account-actions-grid">
+                <div class="action-item action-item--primary">
+                    <div class="action-item__icon">📥</div>
+                    <div class="action-item__content">
+                        <h3 class="action-item__title">Export Data</h3>
+                        <p class="action-item__description">Download all your habits and progress</p>
+                    </div>
+                    <button class="action-item__btn" id="exportDataBtn">Export</button>
+                </div>
+
+                <div class="action-item action-item--success">
+                    <div class="action-item__icon">📤</div>
+                    <div class="action-item__content">
+                        <h3 class="action-item__title">Import Data</h3>
+                        <p class="action-item__description">Restore from a previous backup</p>
+                    </div>
+                    <button class="action-item__btn" id="importDataBtn">Import</button>
+                    <input type="file" id="importFileInput" accept=".json" style="display: none;">
+                </div>
+
+                <div class="action-item action-item--warning">
+                    <div class="action-item__icon">🔄</div>
+                    <div class="action-item__content">
+                        <h3 class="action-item__title">Reset Progress</h3>
+                        <p class="action-item__description">Start fresh with a clean slate</p>
+                    </div>
+                    <button class="action-item__btn" id="resetProgressBtn">Reset</button>
+                </div>
+
+                <div class="action-item action-item--info">
+                    <div class="action-item__icon">🚪</div>
+                    <div class="action-item__content">
+                        <h3 class="action-item__title">Sign Out</h3>
+                        <p class="action-item__description">Logout from your account</p>
+                    </div>
+                    <button class="action-item__btn" id="logoutBtn">Logout</button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <script src="js/user-initialization.js"></script>
+    <script src="js/user-session.js"></script>
+    <script src="js/session-sync-manager.js"></script>
+    <script src="js/navigation-manager.js"></script>
+    <script src="js/notification-system.js"></script>
+    <script src="js/notification-preferences.js"></script>
+    <script src="components/theme-switcher/theme-switcher.js"></script>
+    <script src="components/profile-section/profile-section.js"></script>
+    <script src="components/account-actions/account-actions.js"></script>
+</body>
+</html>

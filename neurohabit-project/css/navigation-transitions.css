@@ -1,0 +1,366 @@
+/* css/navigation-transitions.css - Navigation Loading States and Transitions */
+
+/* Navigation Loading Overlay */
+.navigation-loading {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(8px);
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+.navigation-loading--visible {
+    opacity: 1;
+    visibility: visible;
+}
+
+.navigation-loading__content {
+    text-align: center;
+    padding: 2rem;
+}
+
+.navigation-loading__spinner {
+    width: 48px;
+    height: 48px;
+    border: 4px solid #e9ecef;
+    border-top: 4px solid var(--color-primary);
+    border-radius: 50%;
+    animation: navigationSpin 1s linear infinite;
+    margin: 0 auto 1rem;
+}
+
+.navigation-loading__text {
+    font-size: 1rem;
+    color: var(--color-text-dark);
+    font-weight: 500;
+    animation: navigationPulse 2s ease-in-out infinite;
+}
+
+/* Spinner Animation */
+@keyframes navigationSpin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* Text Pulse Animation */
+@keyframes navigationPulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.6; }
+}
+
+/* Body state during navigation */
+.navigation-loading-active {
+    overflow: hidden;
+}
+
+.navigation-loading-active * {
+    pointer-events: none;
+}
+
+.navigation-loading-active .navigation-loading {
+    pointer-events: all;
+}
+
+/* Page Transition Effects */
+.page-transition-enter {
+    opacity: 0;
+    transform: translateY(20px);
+    animation: pageEnter 0.4s ease-out forwards;
+}
+
+.page-transition-exit {
+    opacity: 1;
+    transform: translateY(0);
+    animation: pageExit 0.3s ease-in forwards;
+}
+
+@keyframes pageEnter {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes pageExit {
+    to {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+}
+
+/* Enhanced Navigation Link Transitions */
+.header-nav__link {
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s ease;
+}
+
+.header-nav__link::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+    transition: left 0.5s ease;
+}
+
+.header-nav__link:hover::before {
+    left: 100%;
+}
+
+.header-nav__link--loading {
+    opacity: 0.7;
+    pointer-events: none;
+}
+
+.header-nav__link--loading::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    right: 8px;
+    width: 12px;
+    height: 12px;
+    border: 2px solid transparent;
+    border-top: 2px solid currentColor;
+    border-radius: 50%;
+    transform: translateY(-50%);
+    animation: navigationSpin 1s linear infinite;
+}
+
+/* Smooth Content Loading States */
+.content-loading {
+    opacity: 0.5;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+}
+
+.content-loaded {
+    opacity: 1;
+    pointer-events: all;
+    animation: contentFadeIn 0.4s ease-out;
+}
+
+@keyframes contentFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Page-specific loading states */
+.neurotribe-loading .community-feed,
+.neurotribe-loading .mission-center,
+.neurotribe-loading .leaderboard {
+    opacity: 0.6;
+    position: relative;
+}
+
+.neurotribe-loading .community-feed::after,
+.neurotribe-loading .mission-center::after,
+.neurotribe-loading .leaderboard::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 24px;
+    height: 24px;
+    border: 3px solid #e9ecef;
+    border-top: 3px solid var(--color-primary);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    animation: navigationSpin 1s linear infinite;
+}
+
+/* Quest Mode loading states */
+.quest-loading .quest-zones,
+.quest-loading .quest-cards {
+    opacity: 0.6;
+    filter: blur(2px);
+    transition: opacity 0.3s ease, filter 0.3s ease;
+}
+
+.quest-loaded .quest-zones,
+.quest-loaded .quest-cards {
+    opacity: 1;
+    filter: blur(0);
+}
+
+/* Analytics loading states */
+.analytics-loading .analytics-cards,
+.analytics-loading .analytics-charts {
+    opacity: 0.6;
+    transform: scale(0.98);
+    transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.analytics-loaded .analytics-cards,
+.analytics-loaded .analytics-charts {
+    opacity: 1;
+    transform: scale(1);
+}
+
+/* Dashboard loading states */
+.dashboard-loading .habit-list,
+.dashboard-loading .stat-cards {
+    opacity: 0.6;
+    transition: opacity 0.3s ease;
+}
+
+.dashboard-loaded .habit-list,
+.dashboard-loaded .stat-cards {
+    opacity: 1;
+    animation: contentFadeIn 0.4s ease-out;
+}
+
+/* Mobile Responsive Loading States */
+@media (max-width: 768px) {
+    .navigation-loading__content {
+        padding: 1.5rem;
+    }
+    
+    .navigation-loading__spinner {
+        width: 40px;
+        height: 40px;
+        border-width: 3px;
+    }
+    
+    .navigation-loading__text {
+        font-size: 0.9rem;
+    }
+}
+
+/* Dark Theme Support */
+[data-theme="dark"] .navigation-loading {
+    background: rgba(18, 18, 18, 0.95);
+}
+
+[data-theme="dark"] .navigation-loading__text {
+    color: var(--color-text-light);
+}
+
+[data-theme="dark"] .navigation-loading__spinner {
+    border-color: #374151;
+    border-top-color: var(--color-primary);
+}
+
+/* Accessibility Improvements */
+@media (prefers-reduced-motion: reduce) {
+    .navigation-loading__spinner,
+    .header-nav__link--loading::after {
+        animation: none;
+    }
+    
+    .navigation-loading__text {
+        animation: none;
+    }
+    
+    .page-transition-enter,
+    .page-transition-exit {
+        animation: none;
+        opacity: 1;
+        transform: none;
+    }
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+    .navigation-loading {
+        background: rgba(255, 255, 255, 0.98);
+        border: 2px solid #000;
+    }
+    
+    .navigation-loading__spinner {
+        border-color: #000;
+        border-top-color: #0066cc;
+    }
+}
+
+/* Focus states for accessibility */
+.navigation-loading:focus-within {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 4px;
+}
+
+/* Smooth scrolling for page transitions */
+html {
+    scroll-behavior: smooth;
+}
+
+/* Prevent layout shift during loading */
+.prevent-layout-shift {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Loading skeleton for content */
+.loading-skeleton {
+    background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+    background-size: 200% 100%;
+    animation: loadingSkeleton 1.5s infinite;
+    border-radius: 4px;
+}
+
+@keyframes loadingSkeleton {
+    0% {
+        background-position: 200% 0;
+    }
+    100% {
+        background-position: -200% 0;
+    }
+}
+
+[data-theme="dark"] .loading-skeleton {
+    background: linear-gradient(90deg, #374151 25%, #4b5563 50%, #374151 75%);
+    background-size: 200% 100%;
+}
+
+/* Connection status indicator */
+.connection-status {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 500;
+    z-index: 1000;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.connection-status--visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.connection-status--online {
+    background: #10b981;
+    color: white;
+}
+
+.connection-status--offline {
+    background: #ef4444;
+    color: white;
+}
+
+.connection-status--slow {
+    background: #f59e0b;
+    color: white;
+}

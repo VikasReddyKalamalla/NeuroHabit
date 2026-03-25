@@ -1,0 +1,280 @@
+/* css/main.css */
+:root {
+    /* Colors */
+    --color-primary: #1ed39f; /* Bright Teal/Mint for Dashboard active state and buttons */
+    --color-secondary: #794a9a; /* Purple for AI Coach */
+    --color-analytics: #8874e0; /* Lavender for Analytics */
+    --color-settings: #6c757d; /* Gray for Settings */
+    --color-background-light: #f5fafd; /* Very light blue background */
+    --color-card-background: #ffffff;
+    --color-text-dark: #343a40;
+    --color-text-light: #6c757d;
+    --color-danger: #dc3545; /* Red for Danger Zone */
+
+    /* Typography */
+    --font-family-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --font-size-large-title: 2.5rem;
+    --font-size-h1: 2rem;
+    --font-size-h2: 1.5rem;
+    --font-size-base: 1rem;
+
+    /* Spacing */
+    --spacing-xs: 5px;
+    --spacing-sm: 10px;
+    --spacing-md: 20px;
+    --spacing-lg: 40px;
+
+    /* Shadows & Borders */
+    --shadow-sm: 0 0.5rem 1rem rgba(0, 0, 0, 0.05);
+    --border-radius: 12px;
+}
+
+/* A simple CSS Reset */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: var(--font-family-sans);
+    background-color: var(--color-background-light);
+    color: var(--color-text-dark);
+    line-height: 1.6;
+    padding-top: 70px; /* Space for fixed header */
+}
+
+/* Responsive container adjustments */
+@media (max-width: 1200px) {
+    .container {
+        max-width: 900px;
+        padding: 0 var(--spacing-md);
+    }
+}
+
+@media (max-width: 768px) {
+    .container {
+        max-width: 100%;
+        padding: 0 var(--spacing-sm);
+    }
+    
+    body {
+        padding-top: 60px; /* Smaller header on mobile */
+    }
+}
+
+/* Global Container */
+.container {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 0 var(--spacing-md);
+    padding: var(--spacing-md);
+}
+
+/* Common Card/Section Styles */
+.card-section {
+    background-color: var(--color-card-background);
+    border-radius: var(--border-radius);
+    padding: var(--spacing-lg);
+    box-shadow: var(--shadow-sm);
+    margin-bottom: var(--spacing-lg);
+}
+
+/* Gradient Button Base (for 'Login', 'Add Habit' etc.) */
+.btn-primary {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 6px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.3s;
+    color: white;
+    /* Custom gradient based on the images */
+    background-image: linear-gradient(to right, #1ed39f, #4fd8b5);
+}
+
+.btn-primary:hover {
+    background-image: linear-gradient(to right, #19b282, #39c19b);
+}
+
+/* Welcome Section */
+.welcome-section {
+    margin-bottom: var(--spacing-lg);
+}
+
+.welcome-section__title {
+    font-size: var(--font-size-h1);
+    font-weight: 700;
+    color: var(--color-text-dark);
+    margin-bottom: var(--spacing-xs);
+}
+
+.welcome-section__subtitle {
+    font-size: var(--font-size-base);
+    color: var(--color-text-light);
+}
+
+/* Habits Section */
+.habits-section {
+    margin-bottom: var(--spacing-lg);
+}
+
+/* Hide any achievement notifications or badge popups globally */
+.achievement-notification,
+.badge-earned-animation,
+.xp-celebration-overlay,
+#achievement-notification,
+.zone-unlock-celebration,
+.reward-notification {
+    display: none !important;
+    opacity: 0 !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
+}
+
+.habits-section__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: var(--spacing-md);
+}
+
+.habits-section__header h2 {
+    font-size: var(--font-size-h2);
+    font-weight: 700;
+    color: var(--color-text-dark);
+}
+
+/* Page Header */
+.page-header {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-md);
+    margin-bottom: var(--spacing-lg);
+}
+
+.page-header__icon {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+}
+
+.page-header__icon--purple {
+    background: linear-gradient(135deg, #a855f7, #e879f9);
+    position: relative;
+}
+
+.page-header__icon--purple::before {
+    content: '🤖';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 2rem;
+}
+
+.page-header__icon--analytics {
+    background: linear-gradient(135deg, #8874e0, #a094e8);
+    position: relative;
+}
+
+.page-header__icon--gray {
+    background: linear-gradient(135deg, #6c757d, #868e96);
+    position: relative;
+}
+
+.page-header__icon--gray::before {
+    content: '⚙️';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 2rem;
+    filter: grayscale(100%) brightness(2);
+}
+
+.page-header__icon--analytics::before {
+    content: '';
+    position: absolute;
+    width: 30px;
+    height: 30px;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background-image: 
+        linear-gradient(white, white),
+        linear-gradient(white, white),
+        linear-gradient(white, white);
+    background-size: 5px 12px, 5px 18px, 5px 24px;
+    background-position: 0 100%, 10px 100%, 20px 100%;
+    background-repeat: no-repeat;
+}
+
+.page-header__icon--analytics::after {
+    content: '';
+    position: absolute;
+    width: 26px;
+    height: 2px;
+    background: white;
+    bottom: 14px;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.page-header__title {
+    font-size: var(--font-size-h1);
+    font-weight: 700;
+    color: var(--color-text-dark);
+    margin-bottom: 0;
+}
+
+.page-header__subtitle {
+    font-size: var(--font-size-base);
+    color: var(--color-text-light);
+    margin: 0;
+}
+
+/* Action Card Grid */
+.action-card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: var(--spacing-md);
+    margin-bottom: var(--spacing-lg);
+}
+
+.action-card {
+    text-decoration: none;
+    color: inherit;
+    transition: transform 0.2s;
+}
+
+.action-card:hover {
+    transform: translateY(-2px);
+}
+
+.action-card__title {
+    font-size: 1.25rem;
+    font-weight: 600;
+    margin-bottom: var(--spacing-sm);
+}
+
+.action-card__description {
+    color: var(--color-text-light);
+    margin-bottom: var(--spacing-md);
+}
+
+.btn-primary--purple {
+    background-image: linear-gradient(to right, #794a9a, #9a6bb8);
+}
+
+.btn-primary--analytics {
+    background-image: linear-gradient(to right, #8874e0, #a094e8);
+}
+
+.btn-primary--gray {
+    background-image: linear-gradient(to right, #6c757d, #868e96);
+}

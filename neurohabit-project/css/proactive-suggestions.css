@@ -1,0 +1,484 @@
+/* css/proactive-suggestions.css - Proactive Suggestions UI Styles */
+
+/* Main suggestion container */
+.proactive-suggestion {
+    position: relative;
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    transition: all 0.3s ease;
+}
+
+.proactive-suggestion:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+}
+
+/* Suggestion type specific styles */
+.proactive-suggestion.mission_boost {
+    background: linear-gradient(135deg, #ff6b6b 0%, #feca57 100%);
+}
+
+.proactive-suggestion.mission_challenge {
+    background: linear-gradient(135deg, #5f27cd 0%, #341f97 100%);
+}
+
+.proactive-suggestion.mission_regular {
+    background: linear-gradient(135deg, #00d2d3 0%, #54a0ff 100%);
+}
+
+.proactive-suggestion.mission_seasonal {
+    background: linear-gradient(135deg, #ff9ff3 0%, #f368e0 100%);
+    position: relative;
+}
+
+.proactive-suggestion.mission_seasonal::before {
+    content: '🌟';
+    position: absolute;
+    top: -5px;
+    right: -5px;
+    font-size: 1.5rem;
+    animation: sparkle 2s infinite;
+}
+
+.proactive-suggestion.tribe_switch {
+    background: linear-gradient(135deg, #3742fa 0%, #2f3542 100%);
+}
+
+.proactive-suggestion.tribe_reactivation {
+    background: linear-gradient(135deg, #2ed573 0%, #1e90ff 100%);
+}
+
+/* Urgency indicators */
+.proactive-suggestion.high::after {
+    content: '!';
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    width: 20px;
+    height: 20px;
+    background: #ff4757;
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    font-size: 0.8rem;
+    animation: pulse 1.5s infinite;
+}
+
+.proactive-suggestion.medium::after {
+    content: '';
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    width: 8px;
+    height: 8px;
+    background: #ffa502;
+    border-radius: 50%;
+    animation: pulse 2s infinite;
+}
+
+/* Header styles */
+.proactive-suggestion .suggestion-header {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    padding-bottom: 8px;
+}
+
+.proactive-suggestion .suggestion-title {
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+}
+
+/* Message styles */
+.proactive-suggestion .suggestion-message {
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+/* Mission preview styles */
+.proactive-suggestion .mission-preview {
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(5px);
+}
+
+.proactive-suggestion .mission-info {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    padding-bottom: 8px;
+}
+
+.proactive-suggestion .mission-duration {
+    background: rgba(255, 255, 255, 0.2);
+    padding: 2px 8px;
+    border-radius: 12px;
+    font-size: 0.75rem;
+}
+
+.proactive-suggestion .mission-reward {
+    background: rgba(251, 191, 36, 0.3);
+    color: #fbbf24;
+    padding: 2px 8px;
+    border-radius: 12px;
+    font-size: 0.75rem;
+}
+
+.proactive-suggestion .mission-description {
+    line-height: 1.4;
+    font-size: 0.9rem;
+}
+
+/* Tribe comparison styles */
+.proactive-suggestion .tribe-comparison {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 8px;
+    padding: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.proactive-suggestion .tribe-info {
+    flex: 1;
+    text-align: center;
+}
+
+.proactive-suggestion .tribe-info.current {
+    opacity: 0.8;
+}
+
+.proactive-suggestion .tribe-info.recommended {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 6px;
+    padding: 8px;
+}
+
+.proactive-suggestion .tribe-name {
+    font-weight: 600;
+    margin-bottom: 4px;
+}
+
+.proactive-suggestion .match-score {
+    font-size: 0.8rem;
+    color: #10b981;
+    font-weight: 600;
+}
+
+.proactive-suggestion .switch-arrow {
+    color: rgba(255, 255, 255, 0.8);
+    animation: bounce 2s infinite;
+}
+
+.proactive-suggestion .switch-reasons {
+    margin-bottom: 12px;
+}
+
+.proactive-suggestion .reason-item {
+    font-size: 0.85rem;
+    margin-bottom: 4px;
+    opacity: 0.9;
+}
+
+/* Reactivation strategies */
+.proactive-suggestion .reactivation-strategies {
+    max-height: 200px;
+    overflow-y: auto;
+    margin-bottom: 12px;
+}
+
+.proactive-suggestion .strategy-item {
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    position: relative;
+    overflow: hidden;
+}
+
+.proactive-suggestion .strategy-item::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+    transition: left 0.5s ease;
+}
+
+.proactive-suggestion .strategy-item:hover::before {
+    left: 100%;
+}
+
+.proactive-suggestion .strategy-title {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* Action buttons */
+.proactive-suggestion .action-buttons {
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    padding-top: 12px;
+}
+
+.proactive-suggestion .action-btn {
+    position: relative;
+    overflow: hidden;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    font-size: 0.85rem;
+}
+
+.proactive-suggestion .action-btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+    transition: left 0.3s ease;
+}
+
+.proactive-suggestion .action-btn:hover::before {
+    left: 100%;
+}
+
+.proactive-suggestion .action-btn.primary:hover {
+    background: rgba(255, 255, 255, 1);
+    color: #1f2937;
+}
+
+.proactive-suggestion .action-btn.secondary:hover {
+    background: rgba(255, 255, 255, 0.3);
+    border-color: rgba(255, 255, 255, 0.5);
+}
+
+/* Toast notifications */
+.suggestion-toast {
+    font-weight: 500;
+    letter-spacing: 0.3px;
+    backdrop-filter: blur(10px);
+}
+
+.suggestion-toast.success {
+    background: linear-gradient(135deg, #10b981, #059669) !important;
+}
+
+.suggestion-toast.error {
+    background: linear-gradient(135deg, #ef4444, #dc2626) !important;
+}
+
+.suggestion-toast.info {
+    background: linear-gradient(135deg, #3b82f6, #1d4ed8) !important;
+}
+
+/* Modal styles */
+.mission-details-modal .modal-content {
+    animation: modalSlideIn 0.3s ease-out;
+    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.3);
+}
+
+.mission-details-modal .modal-header {
+    border-bottom: 1px solid #e5e7eb;
+    padding-bottom: 12px;
+}
+
+.mission-details-modal .modal-body p {
+    margin-bottom: 12px;
+    line-height: 1.6;
+}
+
+.mission-details-modal .modal-body strong {
+    color: #374151;
+    font-weight: 600;
+}
+
+/* Animations */
+@keyframes sparkle {
+    0%, 100% {
+        transform: scale(1) rotate(0deg);
+        opacity: 1;
+    }
+    50% {
+        transform: scale(1.2) rotate(180deg);
+        opacity: 0.8;
+    }
+}
+
+@keyframes pulse {
+    0%, 100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+    50% {
+        opacity: 0.7;
+        transform: scale(1.1);
+    }
+}
+
+@keyframes bounce {
+    0%, 20%, 50%, 80%, 100% {
+        transform: translateX(0);
+    }
+    40% {
+        transform: translateX(-3px);
+    }
+    60% {
+        transform: translateX(3px);
+    }
+}
+
+@keyframes modalSlideIn {
+    from {
+        transform: scale(0.9);
+        opacity: 0;
+    }
+    to {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+@keyframes slideInUp {
+    from {
+        transform: translate(-50%, 100%);
+        opacity: 0;
+    }
+    to {
+        transform: translate(-50%, 0);
+        opacity: 1;
+    }
+}
+
+@keyframes slideOutDown {
+    from {
+        transform: translate(-50%, 0);
+        opacity: 1;
+    }
+    to {
+        transform: translate(-50%, 100%);
+        opacity: 0;
+    }
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+    .proactive-suggestion {
+        margin: 0 10px;
+        max-width: calc(100vw - 20px);
+    }
+    
+    .proactive-suggestion .action-buttons {
+        flex-direction: column;
+    }
+    
+    .proactive-suggestion .action-btn {
+        margin-bottom: 8px;
+    }
+    
+    .proactive-suggestion .action-btn:last-child {
+        margin-bottom: 0;
+    }
+    
+    .proactive-suggestion .tribe-comparison {
+        flex-direction: column;
+        gap: 8px;
+    }
+    
+    .proactive-suggestion .switch-arrow {
+        transform: rotate(90deg);
+    }
+    
+    .mission-details-modal .modal-content {
+        margin: 20px;
+        width: calc(100% - 40px);
+    }
+}
+
+@media (max-width: 480px) {
+    .proactive-suggestion {
+        padding: 16px;
+        font-size: 0.9rem;
+    }
+    
+    .proactive-suggestion .suggestion-title {
+        font-size: 1rem;
+    }
+    
+    .proactive-suggestion .mission-info {
+        flex-direction: column;
+        gap: 4px;
+        align-items: flex-start;
+    }
+    
+    .suggestion-toast {
+        left: 10px;
+        right: 10px;
+        transform: none;
+        max-width: none;
+    }
+}
+
+/* Dark mode support */
+@media (prefers-color-scheme: dark) {
+    .mission-details-modal .modal-content {
+        background: #1f2937;
+        color: white;
+    }
+    
+    .mission-details-modal .modal-header {
+        border-bottom-color: #374151;
+    }
+    
+    .mission-details-modal .modal-body strong {
+        color: #d1d5db;
+    }
+}
+
+/* High contrast mode */
+@media (prefers-contrast: high) {
+    .proactive-suggestion {
+        border: 2px solid white;
+    }
+    
+    .proactive-suggestion .action-btn {
+        border: 2px solid currentColor;
+    }
+    
+    .proactive-suggestion .mission-preview,
+    .proactive-suggestion .tribe-comparison,
+    .proactive-suggestion .strategy-item {
+        border: 1px solid rgba(255, 255, 255, 0.5);
+    }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+    .proactive-suggestion,
+    .proactive-suggestion .action-btn,
+    .proactive-suggestion .strategy-item {
+        transition: none;
+    }
+    
+    .proactive-suggestion::before,
+    .proactive-suggestion .action-btn::before,
+    .proactive-suggestion .strategy-item::before {
+        display: none;
+    }
+    
+    @keyframes sparkle,
+    @keyframes pulse,
+    @keyframes bounce {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+    }
+}
+
+/* Print styles */
+@media print {
+    .proactive-suggestion {
+        break-inside: avoid;
+        background: white !important;
+        color: black !important;
+        border: 1px solid black;
+        box-shadow: none;
+    }
+    
+    .proactive-suggestion .close-btn {
+        display: none;
+    }
+}

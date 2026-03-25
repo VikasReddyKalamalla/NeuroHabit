@@ -1,0 +1,239 @@
+/* components/header-nav/header-nav.css */
+.header-nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    background-color: var(--color-card-background);
+    border-bottom: 1px solid #e9ecef;
+    box-shadow: var(--shadow-sm);
+    z-index: 1000;
+}
+
+.header-nav__content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 70px;
+    min-width: 0;
+    flex-wrap: nowrap;
+}
+
+.header-nav__logo-group {
+    display: flex;
+    align-items: center;
+    font-weight: 700;
+    font-size: 1.2rem;
+    color: var(--color-text-dark);
+}
+
+.header-nav__logo-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #5eb3d6 0%, #4da8cc 100%);
+    margin-right: var(--spacing-sm);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", "Emoji", sans-serif;
+}
+
+.header-nav__logo-icon::before {
+    content: '🧠';
+    font-size: 1.5rem;
+    font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", "Emoji", sans-serif;
+    line-height: 1;
+    text-rendering: optimizeQuality;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+.header-nav__links {
+    display: flex;
+    gap: var(--spacing-md);
+    margin-right: var(--spacing-lg); /* Add space between navigation and user info */
+    flex-wrap: nowrap;
+    align-items: center;
+}
+
+.header-nav__link {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    text-decoration: none;
+    color: var(--color-text-light);
+    padding: 8px 15px;
+    border-radius: 4px;
+    transition: color 0.3s, background-color 0.3s;
+    font-weight: 500;
+    white-space: nowrap;
+    min-width: fit-content;
+}
+
+.header-nav__link-icon {
+    width: 18px;
+    height: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.header-nav__link:hover {
+    color: var(--color-text-dark);
+}
+
+.header-nav__link--active {
+    color: white;
+    background-color: var(--color-primary); /* Default active color */
+    font-weight: 600;
+}
+/* Specific active colors based on image */
+[data-page="aicoach"].header-nav__link--active {
+    background-color: var(--color-secondary); 
+}
+[data-page="quest-mode"].header-nav__link--active {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+[data-page="analytics"].header-nav__link--active {
+    background-color: var(--color-analytics); 
+}
+[data-page="neurotribe"].header-nav__link--active {
+    background: linear-gradient(135deg, #2563eb 0%, #3b82f6 100%);
+}
+[data-page="settings"].header-nav__link--active {
+    background-color: var(--color-settings); 
+}
+
+.header-nav__user-info {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-md); /* Increased gap between username and logout */
+    font-size: 0.9rem;
+    padding-left: var(--spacing-md); /* Add left padding for more space */
+}
+
+.header-nav__username {
+    font-weight: 600;
+}
+
+.header-nav__logout {
+    color: var(--color-text-light);
+    text-decoration: none;
+    padding: 5px;
+    /* Add a simple box/border to mimic the image's logout button */
+    border: 1px solid #ddd;
+    border-radius: 4px;
+}/*
+ Ensure only one username display is visible */
+.header-nav__username:not(:first-of-type) {
+    display: none !important;
+}
+
+/* Remove any legacy level-xp elements */
+.header-nav__level-xp {
+    display: none !important;
+}
+
+/* Ensure navigation text never wraps */
+.header-nav__link {
+    flex-shrink: 0;
+}
+
+.header-nav__link span,
+.header-nav__link-icon + * {
+    white-space: nowrap;
+}
+
+/* Prevent text breaking in navigation */
+.header-nav__links * {
+    word-break: keep-all;
+    overflow-wrap: normal;
+}
+
+/* Additional responsive handling for very small screens */
+@media (max-width: 600px) {
+    .header-nav__links {
+        gap: 4px;
+    }
+    
+    .header-nav__link {
+        padding: 6px 8px;
+        font-size: 0.8rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .header-nav__links {
+        gap: 2px;
+    }
+    
+    .header-nav__link {
+        padding: 4px 6px;
+        font-size: 0.75rem;
+    }
+    
+    .header-nav__link-icon {
+        width: 14px;
+        height: 14px;
+    }
+}/* Resp
+onsive spacing improvements */
+@media (max-width: 1200px) {
+    .header-nav__links {
+        margin-right: var(--spacing-md);
+        gap: var(--spacing-sm);
+    }
+    
+    .header-nav__user-info {
+        padding-left: var(--spacing-sm);
+        gap: var(--spacing-sm);
+    }
+}
+
+@media (max-width: 768px) {
+    .header-nav__content {
+        padding: 0 var(--spacing-sm);
+    }
+    
+    .header-nav__links {
+        margin-right: var(--spacing-xs);
+        gap: var(--spacing-xs);
+    }
+    
+    .header-nav__link {
+        padding: 6px 10px;
+        font-size: 0.85rem;
+    }
+    
+    .header-nav__user-info {
+        padding-left: var(--spacing-xs);
+        gap: var(--spacing-xs);
+        font-size: 0.8rem;
+    }
+    
+    .header-nav__username {
+        font-size: 0.8rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .header-nav__links {
+        flex-wrap: wrap;
+        margin-right: 0;
+    }
+    
+    .header-nav__user-info {
+        padding-left: var(--spacing-xs);
+        min-width: 120px; /* Ensure username doesn't get too cramped */
+    }
+    
+    .header-nav__username {
+        font-size: 0.75rem;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        max-width: 100px;
+    }
+}

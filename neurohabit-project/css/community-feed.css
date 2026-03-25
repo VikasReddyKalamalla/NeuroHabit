@@ -1,0 +1,726 @@
+/* css/community-feed.css - Community Feed Styles */
+
+/* Feed Container */
+.community-feed {
+    background: var(--card-bg);
+    border-radius: var(--border-radius-lg);
+    border: 1px solid var(--border-color);
+    overflow: hidden;
+}
+
+.feed-container {
+    max-height: 600px;
+    overflow-y: auto;
+    scroll-behavior: smooth;
+}
+
+/* Feed Item Styles */
+.feed-item {
+    padding: 1.5rem;
+    border-bottom: 1px solid var(--border-color);
+    transition: all 0.3s ease;
+    opacity: 0;
+    transform: translateY(20px);
+}
+
+.feed-item:last-child {
+    border-bottom: none;
+}
+
+.feed-item:hover {
+    background: var(--hover-bg);
+}
+
+.feed-item--animated {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Feed Item Header */
+.feed-item__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 1rem;
+}
+
+.feed-item__author {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.feed-item__avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: var(--primary-gradient);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 600;
+    color: white;
+    font-size: 1rem;
+}
+
+.avatar-initial {
+    font-size: 1rem;
+    font-weight: 600;
+}
+
+.feed-item__author-info {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+}
+
+.feed-item__author-name {
+    font-weight: 600;
+    color: var(--text-primary);
+    font-size: 0.95rem;
+}
+
+.feed-item__tribe-badge {
+    display: inline-block;
+    padding: 0.125rem 0.5rem;
+    border-radius: 12px;
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: white;
+    background: var(--accent-color);
+}
+
+.feed-item__meta {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--text-secondary);
+    font-size: 0.8rem;
+}
+
+.feed-item__timestamp {
+    color: var(--text-secondary);
+}
+
+.feed-item__type-indicator {
+    font-size: 1rem;
+    opacity: 0.8;
+}
+
+/* Feed Content Styles */
+.feed-content {
+    margin-bottom: 1rem;
+    line-height: 1.6;
+}
+
+/* Achievement Content */
+.feed-content--achievement .achievement-banner {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem;
+    background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+    border-radius: var(--border-radius);
+    border: 1px solid #f59e0b;
+}
+
+.achievement-icon {
+    font-size: 2rem;
+    animation: achievement-bounce 2s infinite;
+}
+
+.achievement-title {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: #92400e;
+    margin: 0 0 0.25rem 0;
+}
+
+.achievement-description {
+    color: #78350f;
+    margin: 0 0 0.5rem 0;
+}
+
+.achievement-streak {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    background: #f59e0b;
+    color: white;
+    padding: 0.25rem 0.5rem;
+    border-radius: 12px;
+    font-size: 0.8rem;
+    font-weight: 500;
+    margin-right: 0.5rem;
+}
+
+.achievement-xp {
+    display: inline-flex;
+    align-items: center;
+    background: #10b981;
+    color: white;
+    padding: 0.25rem 0.5rem;
+    border-radius: 12px;
+    font-size: 0.8rem;
+    font-weight: 500;
+}
+
+/* Reflection Content */
+.feed-content--reflection .reflection-text {
+    color: var(--text-primary);
+    font-size: 1rem;
+    margin-bottom: 0.75rem;
+}
+
+.reflection-voice {
+    margin: 0.75rem 0;
+}
+
+.reflection-voice audio {
+    width: 100%;
+    max-width: 300px;
+    height: 32px;
+}
+
+.reflection-hashtags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 0.75rem;
+}
+
+.hashtag {
+    background: var(--accent-color);
+    color: white;
+    padding: 0.25rem 0.5rem;
+    border-radius: 12px;
+    font-size: 0.8rem;
+    font-weight: 500;
+}
+
+.hashtag.clickable {
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.hashtag.clickable:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.mention {
+    color: var(--accent-color);
+    font-weight: 500;
+}
+
+.mention.clickable {
+    cursor: pointer;
+    text-decoration: underline;
+}
+
+/* Mission Content */
+.feed-content--mission .mission-update {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    padding: 1rem;
+    background: linear-gradient(135deg, #dbeafe 0%, #bfdbfe 100%);
+    border-radius: var(--border-radius);
+    border: 1px solid #3b82f6;
+}
+
+.mission-icon {
+    font-size: 1.5rem;
+    margin-top: 0.25rem;
+}
+
+.mission-title {
+    font-size: 1rem;
+    font-weight: 600;
+    color: #1e40af;
+    margin: 0 0 0.25rem 0;
+}
+
+.mission-description {
+    color: #1e3a8a;
+    margin: 0 0 0.75rem 0;
+}
+
+.mission-progress {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.progress-bar {
+    flex: 1;
+    height: 6px;
+    background: #e5e7eb;
+    border-radius: 3px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    background: #3b82f6;
+    transition: width 0.3s ease;
+}
+
+.progress-text {
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: #1e40af;
+    white-space: nowrap;
+}
+
+/* Milestone Content */
+.feed-content--milestone .milestone-celebration {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem;
+    background: linear-gradient(135deg, #f3e8ff 0%, #e9d5ff 100%);
+    border-radius: var(--border-radius);
+    border: 1px solid #8b5cf6;
+}
+
+.milestone-icon {
+    font-size: 2rem;
+    animation: milestone-glow 2s infinite alternate;
+}
+
+.milestone-title {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: #6b21a8;
+    margin: 0 0 0.25rem 0;
+}
+
+.milestone-description {
+    color: #581c87;
+    margin: 0 0 0.5rem 0;
+}
+
+.milestone-streak {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: #8b5cf6;
+    color: white;
+    padding: 0.25rem 0.75rem;
+    border-radius: 16px;
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+
+.streak-flame {
+    font-size: 1rem;
+    animation: flame-flicker 1s infinite alternate;
+}
+
+/* Feed Actions */
+.feed-item__actions {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding-top: 0.75rem;
+    border-top: 1px solid var(--border-color);
+}
+
+.feed-item__action {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem 0.75rem;
+    border: none;
+    background: transparent;
+    color: var(--text-secondary);
+    font-size: 0.85rem;
+    border-radius: var(--border-radius);
+    cursor: pointer;
+    transition: all 0.2s ease;
+    position: relative;
+}
+
+.feed-item__action:hover {
+    background: var(--hover-bg);
+    color: var(--text-primary);
+    transform: translateY(-1px);
+}
+
+.feed-item__action-icon {
+    font-size: 1rem;
+}
+
+.feed-item__action-count {
+    background: var(--bg-secondary);
+    color: var(--text-secondary);
+    padding: 0.125rem 0.375rem;
+    border-radius: 10px;
+    font-size: 0.75rem;
+    font-weight: 500;
+    min-width: 20px;
+    text-align: center;
+}
+
+/* Encourage Button Special Styles */
+.feed-item__encourage {
+    position: relative;
+    overflow: hidden;
+}
+
+.feed-item__encourage--active {
+    background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%);
+    color: white;
+    box-shadow: 0 2px 8px rgba(245, 158, 11, 0.3);
+}
+
+.feed-item__encourage--active .feed-item__action-count {
+    background: rgba(255, 255, 255, 0.2);
+    color: white;
+}
+
+.feed-item__encourage--active:hover {
+    background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(245, 158, 11, 0.4);
+}
+
+/* Encouragement Animation */
+.encouragement-sparkle {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 1.2rem;
+    pointer-events: none;
+    z-index: 10;
+}
+
+@keyframes sparkle-float {
+    0% {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1);
+    }
+    100% {
+        opacity: 0;
+        transform: translate(-50%, -150%) scale(1.5);
+    }
+}
+
+/* Loading States */
+.feed-loading-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 3rem 1.5rem;
+    text-align: center;
+}
+
+.feed-loading-indicator {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    padding: 1.5rem;
+    color: var(--text-secondary);
+}
+
+.loading-spinner {
+    width: 32px;
+    height: 32px;
+    border: 3px solid var(--border-color);
+    border-top: 3px solid var(--accent-color);
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+.loading-spinner--small {
+    width: 20px;
+    height: 20px;
+    border-width: 2px;
+}
+
+.loading-text {
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+}
+
+/* Error State */
+.feed-error-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 3rem 1.5rem;
+    text-align: center;
+}
+
+.error-icon {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+    opacity: 0.6;
+}
+
+.error-title {
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin: 0 0 0.5rem 0;
+}
+
+.error-subtitle {
+    color: var(--text-secondary);
+    margin: 0 0 1.5rem 0;
+}
+
+/* Refresh Notification */
+.feed-refresh-notification {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1rem;
+    background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+    color: white;
+    font-size: 0.9rem;
+    font-weight: 500;
+    animation: slide-down 0.3s ease-out;
+}
+
+.refresh-icon {
+    animation: spin 1s linear infinite;
+}
+
+/* Feed Item Entrance Animation */
+@keyframes feed-item-enter {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Achievement Animation */
+@keyframes achievement-bounce {
+    0%, 20%, 50%, 80%, 100% {
+        transform: translateY(0);
+    }
+    40% {
+        transform: translateY(-10px);
+    }
+    60% {
+        transform: translateY(-5px);
+    }
+}
+
+/* Milestone Animation */
+@keyframes milestone-glow {
+    from {
+        text-shadow: 0 0 5px rgba(139, 92, 246, 0.5);
+    }
+    to {
+        text-shadow: 0 0 20px rgba(139, 92, 246, 0.8);
+    }
+}
+
+/* Flame Animation */
+@keyframes flame-flicker {
+    0% {
+        transform: rotate(-2deg) scale(1);
+    }
+    50% {
+        transform: rotate(2deg) scale(1.05);
+    }
+    100% {
+        transform: rotate(-1deg) scale(0.95);
+    }
+}
+
+/* Slide Down Animation */
+@keyframes slide-down {
+    from {
+        transform: translateY(-100%);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+/* Spin Animation */
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .feed-item {
+        padding: 1rem;
+    }
+    
+    .feed-item__header {
+        flex-direction: column;
+        gap: 0.75rem;
+        align-items: flex-start;
+    }
+    
+    .feed-item__meta {
+        align-self: flex-end;
+    }
+    
+    .feed-item__actions {
+        flex-wrap: wrap;
+        gap: 0.5rem;
+    }
+    
+    .feed-item__action {
+        padding: 0.375rem 0.5rem;
+        font-size: 0.8rem;
+    }
+    
+    .achievement-banner,
+    .mission-update,
+    .milestone-celebration {
+        flex-direction: column;
+        text-align: center;
+        gap: 0.75rem;
+    }
+    
+    .achievement-icon,
+    .mission-icon,
+    .milestone-icon {
+        align-self: center;
+    }
+    
+    .mission-progress {
+        flex-direction: column;
+        gap: 0.5rem;
+        align-items: stretch;
+    }
+    
+    .progress-text {
+        text-align: center;
+    }
+}
+
+@media (max-width: 480px) {
+    .feed-container {
+        max-height: 500px;
+    }
+    
+    .feed-item__avatar {
+        width: 32px;
+        height: 32px;
+        font-size: 0.9rem;
+    }
+    
+    .feed-item__author-name {
+        font-size: 0.9rem;
+    }
+    
+    .feed-item__tribe-badge {
+        font-size: 0.7rem;
+        padding: 0.1rem 0.4rem;
+    }
+    
+    .reflection-hashtags {
+        gap: 0.25rem;
+    }
+    
+    .hashtag {
+        font-size: 0.75rem;
+        padding: 0.2rem 0.4rem;
+    }
+}
+
+/* Dark Mode Adjustments */
+@media (prefers-color-scheme: dark) {
+    .feed-content--achievement .achievement-banner {
+        background: linear-gradient(135deg, #451a03 0%, #78350f 100%);
+        border-color: #92400e;
+    }
+    
+    .achievement-title {
+        color: #fbbf24;
+    }
+    
+    .achievement-description {
+        color: #fde68a;
+    }
+    
+    .feed-content--mission .mission-update {
+        background: linear-gradient(135deg, #1e3a8a 0%, #1e40af 100%);
+        border-color: #3b82f6;
+    }
+    
+    .mission-title {
+        color: #93c5fd;
+    }
+    
+    .mission-description {
+        color: #dbeafe;
+    }
+    
+    .feed-content--milestone .milestone-celebration {
+        background: linear-gradient(135deg, #581c87 0%, #6b21a8 100%);
+        border-color: #8b5cf6;
+    }
+    
+    .milestone-title {
+        color: #c4b5fd;
+    }
+    
+    .milestone-description {
+        color: #e9d5ff;
+    }
+}
+
+/* High Contrast Mode */
+@media (prefers-contrast: high) {
+    .feed-item {
+        border-bottom: 2px solid var(--border-color);
+    }
+    
+    .feed-item__action {
+        border: 1px solid var(--border-color);
+    }
+    
+    .feed-item__encourage--active {
+        border: 2px solid #f59e0b;
+    }
+    
+    .hashtag,
+    .feed-item__tribe-badge {
+        border: 1px solid rgba(255, 255, 255, 0.3);
+    }
+}
+
+/* Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+    .feed-item,
+    .feed-item__action,
+    .hashtag.clickable,
+    .loading-spinner,
+    .refresh-icon {
+        animation: none;
+        transition: none;
+    }
+    
+    .feed-item__action:hover,
+    .hashtag.clickable:hover {
+        transform: none;
+    }
+    
+    .achievement-icon,
+    .milestone-icon,
+    .streak-flame {
+        animation: none;
+    }
+}

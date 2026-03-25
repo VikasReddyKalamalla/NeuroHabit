@@ -1,0 +1,186 @@
+/* css/layout.css (Add these styles to the layout file) */
+.page-header {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-md);
+    margin: var(--spacing-lg) 0;
+    padding: 0 var(--spacing-sm);
+}
+
+.page-header__icon {
+    width: 60px;
+    height: 60px;
+    border-radius: 12px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 2rem; /* For the icon inside */
+    color: white;
+}
+.page-header__icon--purple {
+    background-color: var(--color-secondary); /* Purple for AI Coach */
+}
+
+.page-header__icon--gray {
+    background-color: var(--color-settings); /* Gray for Settings */
+}
+
+.page-header__title {
+    font-size: var(--font-size-large-title);
+    font-weight: 700;
+}
+
+.page-header__subtitle {
+    color: var(--color-text-light);
+}
+/* Custom styles for Account Stats on Settings page */
+.account-stats-section {
+    padding: var(--spacing-md); /* Slightly less padding to match image */
+    text-align: center;
+}
+.account-stats-section .section-title {
+    text-align: left;
+    margin-bottom: var(--spacing-md);
+}
+.account-stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: var(--spacing-lg);
+    padding: var(--spacing-md);
+}
+
+.stat-item {
+    display: flex;
+    flex-direction: column;
+    text-align: center;
+    padding: var(--spacing-sm);
+}
+.stat-item__value {
+    font-size: 2rem;
+    font-weight: 700;
+    margin-bottom: 5px;
+}
+
+.stat-item__value--teal {
+    color: var(--color-primary);
+}
+
+.stat-item__value--purple {
+    color: var(--color-secondary);
+}
+
+.stat-item__value--orange {
+    color: #fd7e14;
+}
+
+.stat-item__value--gray {
+    color: var(--color-text-dark);
+}
+.stat-item__label {
+    font-size: 0.8rem;
+    color: var(--color-text-light);
+}
+
+/* Danger Zone Styles */
+.danger-zone {
+    border: 1px solid var(--color-danger);
+    background-color: #fcebeb; /* Very light red background */
+}
+
+.danger-zone__content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.danger-zone__title {
+    color: var(--color-text-dark);
+    font-size: 1.1rem;
+    margin-bottom: 3px;
+}
+
+.danger-zone__description {
+    color: var(--color-text-light);
+    font-size: 0.9rem;
+}
+
+.btn-danger {
+    background-color: var(--color-danger);
+    color: white;
+    padding: 10px 25px;
+    border: none;
+    border-radius: 6px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: opacity 0.3s;
+}
+/* css/layout.css (Add these styles to the layout file) */
+/* Update the .page-header__icon section for Analytics color */
+.page-header__icon--analytics {
+    background-color: var(--color-analytics); /* Lavender */
+}
+
+.analytics-grid-bottom {
+    display: grid;
+    grid-template-columns: 1fr 1fr; /* Equal width columns */
+    gap: var(--spacing-lg);
+    margin-bottom: var(--spacing-lg);
+}
+
+/* Make cards full width on analytics page */
+main .card-section {
+    margin-bottom: var(--spacing-lg);
+}
+
+.section-title {
+    font-size: 1.25rem;
+    font-weight: 700;
+    margin-bottom: var(--spacing-md);
+}
+/* Custom styles for Dashboard Bottom Action Cards */
+.action-card-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--spacing-md);
+    margin-bottom: var(--spacing-lg);
+}
+
+.action-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    text-decoration: none;
+    color: inherit;
+    transition: transform 0.2s;
+}
+
+.action-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+}
+
+.action-card__title {
+    font-size: 1.25rem;
+    font-weight: 700;
+    margin-bottom: var(--spacing-xs);
+}
+
+.action-card__description {
+    color: var(--color-text-light);
+    margin-bottom: var(--spacing-md);
+    flex-grow: 1;
+}
+
+/* Specific button styles for the bottom cards */
+.btn-primary--purple {
+    background-color: var(--color-secondary);
+    background-image: none;
+}
+.btn-primary--analytics {
+    background-color: var(--color-analytics);
+    background-image: none;
+}
+.btn-primary--gray {
+    background-color: var(--color-settings);
+    background-image: none;
+}
