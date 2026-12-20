@@ -1,6 +1,6 @@
 // sw.js - Service Worker for NeuroHabit Offline Support
 
-const CACHE_NAME = 'neurohabit-v1.1.0';
+const CACHE_NAME = 'neurohabit-v1.1.1';
 const OFFLINE_URL = 'offline.html';
 
 // Resources to cache for offline use
