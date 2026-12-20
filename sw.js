@@ -6,6 +6,8 @@ const OFFLINE_URL = 'offline.html';
 // Resources to cache for offline use
 const CACHE_RESOURCES = [
     // Core pages
+    '/',
+    'index.html',
     'dashboard.html',
     'neurotribe.html',
     'quest-mode.html',
@@ -64,7 +66,11 @@ self.addEventListener('install', (event) => {
         caches.open(CACHE_NAME)
             .then((cache) => {
                 console.log('Caching core resources...');
-                return cache.addAll(CACHE_RESOURCES);
+                return Promise.allSettled(
+                    CACHE_RESOURCES.map((url) => cache.add(url).catch((err) => {
+                        console.warn('Skipped caching resource:', url, err);
+                    }))
+                );
             })
             .then(() => {
                 console.log('Core resources cached successfully');
@@ -388,7 +394,9 @@ function createPlaceholderImage() {
 
 // Message handling for cache updates
 self.addEventListener('message', (event) => {
-    if (event.data && event.data.type === 'CACHE_COMMUNITY_DATA') {
+    if (event.data && event.data.type === 'SKIP_WAITING') {
+        self.skipWaiting();
+    } else if (event.data && event.data.type === 'CACHE_COMMUNITY_DATA') {
         cacheCommunityData(event.data.data);
     } else if (event.data && event.data.type === 'CLEAR_CACHE') {
         clearCache();
