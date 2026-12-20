@@ -3,9 +3,11 @@
 document.addEventListener('DOMContentLoaded', () => {
     // Check if user is logged in
     if (window.userSession && !window.userSession.getCurrentUser()) {
-        // If not logged in and not on login page, redirect to login
-        if (!window.location.pathname.includes('index.html') && window.location.pathname !== '/') {
-            window.location.href = 'index.html';
+        // Allow public pages (home and login), redirect protected pages to login
+        const path = window.location.pathname;
+        const isPublic = path === '/' || path.includes('index.html') || path.includes('login.html');
+        if (!isPublic) {
+            window.location.href = 'login.html';
             return;
         }
     }
@@ -34,7 +36,7 @@ function initializeLogoutButtons() {
                 sessionStorage.clear();
                 
                 // Redirect to login page
-                window.location.href = 'index.html';
+                window.location.href = 'login.html';
             }
         });
     });
@@ -64,12 +66,14 @@ function initializePageComponents() {
 
 function getCurrentPage() {
     const path = window.location.pathname;
+    if (path.includes('login.html')) return 'login';
     if (path.includes('dashboard.html')) return 'dashboard';
     if (path.includes('aicoach.html')) return 'aicoach';
     if (path.includes('analytics.html')) return 'analytics';
     if (path.includes('quest-mode.html')) return 'quest-mode';
+    if (path.includes('neurotribe.html')) return 'neurotribe';
     if (path.includes('settings.html')) return 'settings';
-    return 'index';
+    return 'home';
 }
 
 function initializeDashboard() {

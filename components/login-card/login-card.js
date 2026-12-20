@@ -15,6 +15,12 @@ document.addEventListener('DOMContentLoaded', function () {
         switchTab('signup');
     });
 
+    // Open requested tab from query param (e.g., login.html?tab=signup)
+    const urlParams = new URLSearchParams(window.location.search);
+    if (urlParams.get('tab') === 'signup') {
+        switchTab('signup');
+    }
+
     function switchTab(tab) {
         if (tab === 'login') {
             loginTab.classList.add('login-card__tab--active');

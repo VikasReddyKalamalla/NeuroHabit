@@ -1,6 +1,6 @@
 // sw.js - Service Worker for NeuroHabit Offline Support
 
-const CACHE_NAME = 'neurohabit-v1.0.0';
+const CACHE_NAME = 'neurohabit-v1.1.0';
 const OFFLINE_URL = 'offline.html';
 
 // Resources to cache for offline use
@@ -8,6 +8,7 @@ const CACHE_RESOURCES = [
     // Core pages
     '/',
     'index.html',
+    'login.html',
     'dashboard.html',
     'neurotribe.html',
     'quest-mode.html',
@@ -17,6 +18,7 @@ const CACHE_RESOURCES = [
     
     // Core CSS
     'css/main.css',
+    'css/home.css',
     'css/layout.css',
     'css/navigation-transitions.css',
     'components/header-nav/header-nav.css',

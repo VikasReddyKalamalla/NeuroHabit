@@ -4,175 +4,250 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>NeuroHabit - Transform Your Life</title>
+    <title>NeuroHabit - Build Better Habits, Transform Your Life</title>
     <link rel="stylesheet" href="css/main.css">
-    <link rel="stylesheet" href="components/login-card/login-card.css">
-
-    <!-- Initialize theme immediately -->
-    <script src="js/theme-init.js"></script>
+    <link rel="stylesheet" href="css/home.css">
 </head>
 
-<body>
-    <div class="login-page-wrapper">
-        <!-- Animated Background -->
-        <div class="login-bg-animation">
-            <div class="floating-shape shape-1"></div>
-            <div class="floating-shape shape-2"></div>
-            <div class="floating-shape shape-3"></div>
-            <div class="floating-shape shape-4"></div>
-        </div>
+<body class="home-page">
+    <header class="home-header">
+        <div class="home-header__inner">
+            <a href="index.html" class="home-brand">
+                <div class="home-brand__icon">🧠</div>
+                <span class="home-brand__name">NeuroHabit</span>
+            </a>
 
-        <!-- Left Side - Branding -->
-        <div class="login-branding">
-            <div class="login-branding__content">
-                <div class="login-branding__logo">
-                    <div class="login-branding__logo-icon"></div>
-                    <h1 class="login-branding__title">NeuroHabit</h1>
-                </div>
-                <p class="login-branding__tagline">Transform your life, one habit at a time</p>
+            <nav class="home-nav" aria-label="Primary">
+                <a href="#features" class="home-nav__link">Features</a>
+                <a href="#how-it-works" class="home-nav__link">How It Works</a>
+                <a href="login.html" class="home-nav__link">Login</a>
+            </nav>
 
-                <div class="login-features">
-                    <div class="login-feature">
-                        <div class="login-feature__icon">✨</div>
-                        <div class="login-feature__text">
-                            <h3>AI-Powered Coaching</h3>
-                            <p>Get personalized habit suggestions</p>
-                        </div>
-                    </div>
-                    <div class="login-feature">
-                        <div class="login-feature__icon">📊</div>
-                        <div class="login-feature__text">
-                            <h3>Track Progress</h3>
-                            <p>Visualize your growth journey</p>
-                        </div>
-                    </div>
-                    <div class="login-feature">
-                        <div class="login-feature__icon">🎯</div>
-                        <div class="login-feature__text">
-                            <h3>Achieve Goals</h3>
-                            <p>Build lasting positive habits</p>
-                        </div>
-                    </div>
-                </div>
-
-
+            <div class="home-header__actions">
+                <a href="dashboard.html" id="homeDashboardBtn" class="home-btn home-btn--ghost" style="display: none;">Dashboard →</a>
+                <a href="login.html" class="home-btn home-btn--ghost">Login</a>
+                <a href="login.html?tab=signup" class="home-btn home-btn--primary">Get Started</a>
             </div>
         </div>
+    </header>
 
-        <!-- Right Side - Login Form -->
-        <div class="login-form-container">
-            <div class="login-card">
-                <div class="login-card__header">
-                    <h2 class="login-card__title">Welcome Back!</h2>
-                    <p class="login-card__subtitle">Continue your journey to better habits</p>
-                </div>
+    <main>
+        <section class="home-hero">
+            <div class="home-hero__grid">
+                <div>
+                    <div class="home-hero__badge">✨ AI-Guided Habit &amp; Quest Companion</div>
+                    <h1 class="home-hero__title">
+                        Build Lasting Habits.<br>
+                        <span class="home-hero__highlight">Level Up Every Day.</span>
+                    </h1>
+                    <p class="home-hero__subtitle">
+                        NeuroHabit combines daily habit tracking, personalized AI coaching, gamified Quest Mode,
+                        and NeuroTribe community accountability to help you turn small daily actions into lasting growth.
+                    </p>
 
-                <div class="login-card__tabs">
-                    <button class="login-card__tab login-card__tab--active" id="loginTab">
-                        <span class="tab-icon">🔐</span>
-                        Login
-                    </button>
-                    <button class="login-card__tab" id="signupTab">
-                        <span class="tab-icon">✨</span>
-                        Sign Up
-                    </button>
-                </div>
-
-                <form class="login-card__form" id="loginForm">
-                    <div class="form-group">
-                        <label class="login-card__label">
-                            <span class="label-icon">📧</span>
-                            Email Address
-                        </label>
-                        <input type="email" placeholder="you@example.com" class="login-card__input" required>
+                    <div class="home-hero__cta">
+                        <a href="login.html?tab=signup" class="home-btn home-btn--primary home-btn--lg">
+                            <span>Start Free Now</span>
+                            <span>→</span>
+                        </a>
+                        <a href="login.html" class="home-btn home-btn--ghost home-btn--lg">
+                            <span>Sign In to Account</span>
+                        </a>
                     </div>
 
-                    <div class="form-group">
-                        <label class="login-card__label">
-                            <span class="label-icon">🔒</span>
-                            Password
-                        </label>
-                        <input type="password" placeholder="••••••••" class="login-card__input" required>
-                    </div>
-
-                    <div class="form-options">
-                        <label class="checkbox-label">
-                            <input type="checkbox" class="checkbox-input">
-                            <span>Remember me</span>
-                        </label>
-                        <a href="#" class="forgot-link">Forgot password?</a>
-                    </div>
-
-                    <button type="submit" class="login-card__submit">
-                        <span>Login</span>
-                        <span class="btn-arrow">→</span>
-                    </button>
-
-                    <div class="social-login">
-                        <p class="social-login__text">Or continue with</p>
-                        <div class="social-buttons">
-                            <button type="button" class="social-btn">
-                                <span>G</span>
-                            </button>
-                            <button type="button" class="social-btn">
-                                <span>f</span>
-                            </button>
-                            <button type="button" class="social-btn">
-                                <span>in</span>
-                            </button>
+                    <div class="home-hero__metrics">
+                        <div>
+                            <div class="home-metric__value">⚔️ Quest Mode</div>
+                            <div class="home-metric__label">Turn routines into RPG quests</div>
+                        </div>
+                        <div>
+                            <div class="home-metric__value">🤖 AI Coach</div>
+                            <div class="home-metric__label">Smart habit suggestions &amp; NeuroMirror</div>
+                        </div>
+                        <div>
+                            <div class="home-metric__value">🌟 NeuroTribe</div>
+                            <div class="home-metric__label">Shared missions &amp; reflections</div>
                         </div>
                     </div>
-                </form>
+                </div>
 
-                <form class="login-card__form" id="signupForm" style="display: none;">
-                    <div class="form-group">
-                        <label class="login-card__label">
-                            <span class="label-icon">👤</span>
-                            Full Name
-                        </label>
-                        <input type="text" placeholder="John Doe" class="login-card__input" required>
+                <div class="home-preview" aria-label="NeuroHabit App Preview">
+                    <div class="home-preview__header">
+                        <span class="home-preview__title">Today's Habit Quest</span>
+                        <span class="home-preview__pill">🔥 7-Day Streak</span>
                     </div>
+                    <div class="home-preview__list">
+                        <div class="home-preview__item">
+                            <div class="home-preview__item-left">
+                                <div class="home-preview__icon">🧘</div>
+                                <div>
+                                    <div class="home-preview__item-name">Morning Mindfulness</div>
+                                    <div class="home-preview__item-meta">Focus Zone • 10 mins</div>
+                                </div>
+                            </div>
+                            <span class="home-preview__xp">+25 XP</span>
+                        </div>
 
-                    <div class="form-group">
-                        <label class="login-card__label">
-                            <span class="label-icon">📧</span>
-                            Email Address
-                        </label>
-                        <input type="email" placeholder="you@example.com" class="login-card__input" required>
+                        <div class="home-preview__item">
+                            <div class="home-preview__item-left">
+                                <div class="home-preview__icon">📚</div>
+                                <div>
+                                    <div class="home-preview__item-name">Deep Learning Session</div>
+                                    <div class="home-preview__item-meta">Growth Quest • Daily</div>
+                                </div>
+                            </div>
+                            <span class="home-preview__xp">+40 XP</span>
+                        </div>
+
+                        <div class="home-preview__item">
+                            <div class="home-preview__item-left">
+                                <div class="home-preview__icon">💧</div>
+                                <div>
+                                    <div class="home-preview__item-name">Hydration &amp; Movement</div>
+                                    <div class="home-preview__item-meta">Vitality • Team Mission</div>
+                                </div>
+                            </div>
+                            <span class="home-preview__xp">+20 XP</span>
+                        </div>
                     </div>
+                </div>
+            </div>
+        </section>
 
-                    <div class="form-group">
-                        <label class="login-card__label">
-                            <span class="label-icon">🔒</span>
-                            Password
-                        </label>
-                        <input type="password" placeholder="••••••••" class="login-card__input" required>
-                    </div>
+        <section id="features" class="home-section">
+            <div class="home-section__head">
+                <div class="home-section__eyebrow">Everything You Need</div>
+                <h2 class="home-section__title">Designed to Keep Momentum Effortless</h2>
+                <p class="home-section__subtitle">
+                    Explore every tool inside NeuroHabit once you sign in—from visual habit streaks to AI reflections and community challenges.
+                </p>
+            </div>
 
-                    <div class="form-group">
-                        <label class="login-card__label">
-                            <span class="label-icon">✓</span>
-                            Confirm Password
-                        </label>
-                        <input type="password" placeholder="••••••••" class="login-card__input" required>
-                    </div>
+            <div class="home-features">
+                <article class="home-feature-card">
+                    <div class="home-feature-card__icon">🏠</div>
+                    <h3 class="home-feature-card__title">Smart Habit Dashboard</h3>
+                    <p class="home-feature-card__desc">
+                        Create, organize, and check off daily habits with instant completion tracking, streaks, and weekly summaries.
+                    </p>
+                </article>
 
-                    <label class="checkbox-label">
-                        <input type="checkbox" class="checkbox-input" required>
-                        <span>I agree to the Terms & Conditions</span>
-                    </label>
+                <article class="home-feature-card">
+                    <div class="home-feature-card__icon">🤖</div>
+                    <h3 class="home-feature-card__title">AI Coach &amp; NeuroMirror</h3>
+                    <p class="home-feature-card__desc">
+                        Get tailored habit ideas, free-time activity prompts, and reflective insights powered by your personal patterns.
+                    </p>
+                </article>
 
-                    <button type="submit" class="login-card__submit">
-                        <span>Create Account</span>
-                        <span class="btn-arrow">→</span>
-                    </button>
-                </form>
+                <article class="home-feature-card">
+                    <div class="home-feature-card__icon">⚔️</div>
+                    <h3 class="home-feature-card__title">Gamified Quest Mode</h3>
+                    <p class="home-feature-card__desc">
+                        Unlock themed zones, earn XP and badges, and turn everyday discipline into rewarding quests.
+                    </p>
+                </article>
+
+                <article class="home-feature-card">
+                    <div class="home-feature-card__icon">📊</div>
+                    <h3 class="home-feature-card__title">Progress Analytics</h3>
+                    <p class="home-feature-card__desc">
+                        Visualize completion rates, category balance, milestones, and long-term consistency trends.
+                    </p>
+                </article>
+
+                <article class="home-feature-card">
+                    <div class="home-feature-card__icon">🌟</div>
+                    <h3 class="home-feature-card__title">NeuroTribe Community</h3>
+                    <p class="home-feature-card__desc">
+                        Join a tribe, complete group missions, share reflections, and climb friendly leaderboards together.
+                    </p>
+                </article>
+
+                <article class="home-feature-card">
+                    <div class="home-feature-card__icon">🎨</div>
+                    <h3 class="home-feature-card__title">Themes &amp; Offline Support</h3>
+                    <p class="home-feature-card__desc">
+                        Personalize your workspace with curated color themes while keeping your progress saved locally and offline-ready.
+                    </p>
+                </article>
+            </div>
+        </section>
+
+        <section id="how-it-works" class="home-section" style="padding-top: 12px;">
+            <div class="home-section__head">
+                <div class="home-section__eyebrow">Simple Flow</div>
+                <h2 class="home-section__title">Start in Less Than a Minute</h2>
+                <p class="home-section__subtitle">
+                    Review what NeuroHabit offers here, then sign in or create an account to enter your personal dashboard.
+                </p>
+            </div>
+
+            <div class="home-steps">
+                <div class="home-step">
+                    <div class="home-step__num">1</div>
+                    <h3 class="home-step__title">Open Login or Sign Up</h3>
+                    <p class="home-step__desc">
+                        Click Login or Get Started to enter your workspace using email or quick social sign-in.
+                    </p>
+                </div>
+
+                <div class="home-step">
+                    <div class="home-step__num">2</div>
+                    <h3 class="home-step__title">Set Your Core Habits</h3>
+                    <p class="home-step__desc">
+                        Add custom habits or accept AI Coach suggestions tailored to your goals and daily schedule.
+                    </p>
+                </div>
+
+                <div class="home-step">
+                    <div class="home-step__num">3</div>
+                    <h3 class="home-step__title">Track, Earn XP &amp; Grow</h3>
+                    <p class="home-step__desc">
+                        Complete habits in your Dashboard or Quest Mode, inspect Analytics, and connect inside NeuroTribe.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <section class="home-cta-banner">
+            <div class="home-cta-banner__box">
+                <h2 class="home-cta-banner__title">Ready to Build Your Next Streak?</h2>
+                <p class="home-cta-banner__desc">
+                    Continue to the login page to access your NeuroHabit dashboard, quests, AI coach, and analytics.
+                </p>
+                <div class="home-cta-banner__actions">
+                    <a href="login.html" class="home-btn home-btn--primary home-btn--lg">Go to Login →</a>
+                    <a href="login.html?tab=signup" class="home-btn home-btn--ghost home-btn--lg">Create Account</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="home-footer">
+        <div class="home-footer__inner">
+            <span>© 2026 NeuroHabit. Transform your life, one habit at a time.</span>
+            <div class="home-footer__links">
+                <a href="login.html">Login</a>
+                <a href="login.html?tab=signup">Sign Up</a>
+                <a href="#features">Features</a>
             </div>
         </div>
-    </div>
+    </footer>
 
-    <script src="js/user-session.js"></script>
-    <script src="components/login-card/login-card.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            try {
+                const session = localStorage.getItem('neurohabit_current_session');
+                const dashboardBtn = document.getElementById('homeDashboardBtn');
+                if (session && dashboardBtn) {
+                    dashboardBtn.style.display = 'inline-flex';
+                }
+            } catch (err) {
+                // Ignore storage access errors
+            }
+        });
+    </script>
 </body>
 
 </html>

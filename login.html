@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NeuroHabit - Login &amp; Sign Up</title>
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="components/login-card/login-card.css">
+
+    <!-- Initialize theme immediately -->
+    <script src="js/theme-init.js"></script>
+</head>
+
+<body style="padding-top: 0;">
+    <div class="login-page-wrapper">
+        <!-- Animated Background -->
+        <div class="login-bg-animation">
+            <div class="floating-shape shape-1"></div>
+            <div class="floating-shape shape-2"></div>
+            <div class="floating-shape shape-3"></div>
+            <div class="floating-shape shape-4"></div>
+        </div>
+
+        <!-- Left Side - Branding -->
+        <div class="login-branding">
+            <div class="login-branding__content">
+                <a href="index.html" style="display: inline-flex; align-items: center; gap: 8px; color: rgba(255,255,255,0.9); text-decoration: none; font-weight: 600; margin-bottom: 24px; padding: 8px 14px; border-radius: 999px; background: rgba(255,255,255,0.14); backdrop-filter: blur(8px);">
+                    <span>←</span>
+                    <span>Back to Home</span>
+                </a>
+
+                <div class="login-branding__logo">
+                    <div class="login-branding__logo-icon"></div>
+                    <h1 class="login-branding__title">NeuroHabit</h1>
+                </div>
+                <p class="login-branding__tagline">Transform your life, one habit at a time</p>
+
+                <div class="login-features">
+                    <div class="login-feature">
+                        <div class="login-feature__icon">✨</div>
+                        <div class="login-feature__text">
+                            <h3>AI-Powered Coaching</h3>
+                            <p>Get personalized habit suggestions</p>
+                        </div>
+                    </div>
+                    <div class="login-feature">
+                        <div class="login-feature__icon">📊</div>
+                        <div class="login-feature__text">
+                            <h3>Track Progress</h3>
+                            <p>Visualize your growth journey</p>
+                        </div>
+                    </div>
+                    <div class="login-feature">
+                        <div class="login-feature__icon">🎯</div>
+                        <div class="login-feature__text">
+                            <h3>Achieve Goals</h3>
+                            <p>Build lasting positive habits</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Right Side - Login Form -->
+        <div class="login-form-container">
+            <div class="login-card">
+                <div class="login-card__header">
+                    <h2 class="login-card__title">Welcome Back!</h2>
+                    <p class="login-card__subtitle">Continue your journey to better habits</p>
+                </div>
+
+                <div class="login-card__tabs">
+                    <button class="login-card__tab login-card__tab--active" id="loginTab">
+                        <span class="tab-icon">🔐</span>
+                        Login
+                    </button>
+                    <button class="login-card__tab" id="signupTab">
+                        <span class="tab-icon">✨</span>
+                        Sign Up
+                    </button>
+                </div>
+
+                <form class="login-card__form" id="loginForm">
+                    <div class="form-group">
+                        <label class="login-card__label">
+                            <span class="label-icon">📧</span>
+                            Email Address
+                        </label>
+                        <input type="email" placeholder="you@example.com" class="login-card__input" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="login-card__label">
+                            <span class="label-icon">🔒</span>
+                            Password
+                        </label>
+                        <input type="password" placeholder="••••••••" class="login-card__input" required>
+                    </div>
+
+                    <div class="form-options">
+                        <label class="checkbox-label">
+                            <input type="checkbox" class="checkbox-input">
+                            <span>Remember me</span>
+                        </label>
+                        <a href="#" class="forgot-link">Forgot password?</a>
+                    </div>
+
+                    <button type="submit" class="login-card__submit">
+                        <span>Login</span>
+                        <span class="btn-arrow">→</span>
+                    </button>
+
+                    <div class="social-login">
+                        <p class="social-login__text">Or continue with</p>
+                        <div class="social-buttons">
+                            <button type="button" class="social-btn">
+                                <span>G</span>
+                            </button>
+                            <button type="button" class="social-btn">
+                                <span>f</span>
+                            </button>
+                            <button type="button" class="social-btn">
+                                <span>in</span>
+                            </button>
+                        </div>
+                    </div>
+                </form>
+
+                <form class="login-card__form" id="signupForm" style="display: none;">
+                    <div class="form-group">
+                        <label class="login-card__label">
+                            <span class="label-icon">👤</span>
+                            Full Name
+                        </label>
+                        <input type="text" placeholder="John Doe" class="login-card__input" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="login-card__label">
+                            <span class="label-icon">📧</span>
+                            Email Address
+                        </label>
+                        <input type="email" placeholder="you@example.com" class="login-card__input" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="login-card__label">
+                            <span class="label-icon">🔒</span>
+                            Password
+                        </label>
+                        <input type="password" placeholder="••••••••" class="login-card__input" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="login-card__label">
+                            <span class="label-icon">✓</span>
+                            Confirm Password
+                        </label>
+                        <input type="password" placeholder="••••••••" class="login-card__input" required>
+                    </div>
+
+                    <label class="checkbox-label">
+                        <input type="checkbox" class="checkbox-input" required>
+                        <span>I agree to the Terms &amp; Conditions</span>
+                    </label>
+
+                    <button type="submit" class="login-card__submit">
+                        <span>Create Account</span>
+                        <span class="btn-arrow">→</span>
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/user-session.js"></script>
+    <script src="components/login-card/login-card.js"></script>
+</body>
+
+</html>

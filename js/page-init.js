@@ -41,7 +41,8 @@ class PageInitManager {
         const path = window.location.pathname;
         const filename = path.split('/').pop();
         
-        if (filename === '' || filename === 'index.html') return 'login';
+        if (filename === '' || filename === 'index.html') return 'home';
+        if (filename === 'login.html') return 'login';
         if (filename === 'dashboard.html') return 'dashboard';
         if (filename === 'aicoach.html') return 'aicoach';
         if (filename === 'quest-mode.html') return 'quest-mode';
@@ -53,7 +54,7 @@ class PageInitManager {
     }
 
     isProtectedPage(page) {
-        return page !== 'login' && page !== 'unknown';
+        return page !== 'home' && page !== 'login' && page !== 'unknown';
     }
 
     initializeProtectedPage() {

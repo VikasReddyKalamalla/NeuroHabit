@@ -53,7 +53,7 @@ class AccountActions {
             
             // Redirect to login page after short delay
             setTimeout(() => {
-                window.location.href = 'index.html';
+                window.location.href = 'login.html';
             }, 1000);
         }
     }

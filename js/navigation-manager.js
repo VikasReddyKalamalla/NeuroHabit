@@ -26,7 +26,8 @@ class NavigationManager {
         const path = window.location.pathname;
         const filename = path.split('/').pop();
         
-        if (filename === '' || filename === 'index.html') return 'login';
+        if (filename === '' || filename === 'index.html') return 'home';
+        if (filename === 'login.html') return 'login';
         if (filename === 'dashboard.html') return 'dashboard';
         if (filename === 'aicoach.html') return 'aicoach';
         if (filename === 'quest-mode.html') return 'quest-mode';
@@ -327,7 +328,7 @@ class NavigationManager {
 
     // Check if page is public (doesn't require login)
     isPublicPage(page) {
-        return page === 'login' || page === 'unknown';
+        return page === 'home' || page === 'login' || page === 'unknown';
     }
 
     // Check if user is logged in
@@ -337,8 +338,8 @@ class NavigationManager {
 
     // Redirect to login page
     redirectToLogin() {
-        if (this.currentPage !== 'login') {
-            window.location.href = 'index.html';
+        if (this.currentPage !== 'login' && this.currentPage !== 'home') {
+            window.location.href = 'login.html';
         }
     }
 
